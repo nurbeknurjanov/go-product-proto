@@ -24,33 +24,34 @@ var File_product_service_proto protoreflect.FileDescriptor
 
 const file_product_service_proto_rawDesc = "" +
 	"\n" +
-	"\x15product/service.proto\x12\aproduct\x1a\x16product/messages.proto2\x8d\x02\n" +
-	"\x0fProductsService\x122\n" +
-	"\x06Create\x12\x16.product.CreateRequest\x1a\x10.product.Product\x12,\n" +
-	"\x03Get\x12\x13.product.GetRequest\x1a\x10.product.Product\x122\n" +
-	"\x06Update\x12\x16.product.UpdateRequest\x1a\x10.product.Product\x122\n" +
-	"\x06Delete\x12\x16.product.DeleteRequest\x1a\x10.product.Product\x120\n" +
-	"\x04List\x12\x16.product.FilterRequest\x1a\x10.product.ProductB@Z>github.com/nurbeknurjanov/go-product-proto/gen/product;productb\x06proto3"
+	"\x15product/service.proto\x12\aproduct\x1a\x16product/messages.proto2\xbc\x02\n" +
+	"\x0fProductsService\x129\n" +
+	"\x06Create\x12\x1d.product.CreateProductRequest\x1a\x10.product.Product\x123\n" +
+	"\x03Get\x12\x1a.product.GetProductRequest\x1a\x10.product.Product\x129\n" +
+	"\x06Update\x12\x1d.product.UpdateProductRequest\x1a\x10.product.Product\x129\n" +
+	"\x06Delete\x12\x1d.product.DeleteProductRequest\x1a\x10.product.Product\x12C\n" +
+	"\x04List\x12\x1c.product.ListProductsRequest\x1a\x1d.product.ListProductsResponseB@Z>github.com/nurbeknurjanov/go-product-proto/gen/product;productb\x06proto3"
 
 var file_product_service_proto_goTypes = []any{
-	(*CreateRequest)(nil), // 0: product.CreateRequest
-	(*GetRequest)(nil),    // 1: product.GetRequest
-	(*UpdateRequest)(nil), // 2: product.UpdateRequest
-	(*DeleteRequest)(nil), // 3: product.DeleteRequest
-	(*FilterRequest)(nil), // 4: product.FilterRequest
-	(*Product)(nil),       // 5: product.Product
+	(*CreateProductRequest)(nil), // 0: product.CreateProductRequest
+	(*GetProductRequest)(nil),    // 1: product.GetProductRequest
+	(*UpdateProductRequest)(nil), // 2: product.UpdateProductRequest
+	(*DeleteProductRequest)(nil), // 3: product.DeleteProductRequest
+	(*ListProductsRequest)(nil),  // 4: product.ListProductsRequest
+	(*Product)(nil),              // 5: product.Product
+	(*ListProductsResponse)(nil), // 6: product.ListProductsResponse
 }
 var file_product_service_proto_depIdxs = []int32{
-	0, // 0: product.ProductsService.Create:input_type -> product.CreateRequest
-	1, // 1: product.ProductsService.Get:input_type -> product.GetRequest
-	2, // 2: product.ProductsService.Update:input_type -> product.UpdateRequest
-	3, // 3: product.ProductsService.Delete:input_type -> product.DeleteRequest
-	4, // 4: product.ProductsService.List:input_type -> product.FilterRequest
+	0, // 0: product.ProductsService.Create:input_type -> product.CreateProductRequest
+	1, // 1: product.ProductsService.Get:input_type -> product.GetProductRequest
+	2, // 2: product.ProductsService.Update:input_type -> product.UpdateProductRequest
+	3, // 3: product.ProductsService.Delete:input_type -> product.DeleteProductRequest
+	4, // 4: product.ProductsService.List:input_type -> product.ListProductsRequest
 	5, // 5: product.ProductsService.Create:output_type -> product.Product
 	5, // 6: product.ProductsService.Get:output_type -> product.Product
 	5, // 7: product.ProductsService.Update:output_type -> product.Product
 	5, // 8: product.ProductsService.Delete:output_type -> product.Product
-	5, // 9: product.ProductsService.List:output_type -> product.Product
+	6, // 9: product.ProductsService.List:output_type -> product.ListProductsResponse
 	5, // [5:10] is the sub-list for method output_type
 	0, // [0:5] is the sub-list for method input_type
 	0, // [0:0] is the sub-list for extension type_name

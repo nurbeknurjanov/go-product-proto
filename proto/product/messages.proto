@@ -6,27 +6,28 @@ package product;
 
 option go_package = "github.com/nurbeknurjanov/go-product-proto/gen/product;product";
 
-message GetRequest {
+message GetProductRequest {
   int64 id = 1;
 }
 
-message CreateRequest {
+message CreateProductRequest {
   string name = 1;
   optional string description = 2;
 }
 
-message UpdateRequest {
-  optional string name = 1;
-  optional string description = 2;
+message UpdateProductRequest {
+  int64 id = 1;
+  optional string name = 2;
+  optional string description = 3;
 }
 
-message FilterRequest {
+message ListProductsRequest {
   optional int64 id = 1;
   optional string name = 2;
   optional string description = 3;
 }
 
-message DeleteRequest {
+message DeleteProductRequest {
   int64 id = 1;
 }
 
@@ -35,6 +36,10 @@ message Product {
   string name = 2;
   optional string description = 3;
   //google.protobuf.StringValue description = 3;
-  google.protobuf.Timestamp createdAt = 4;
-  google.protobuf.Timestamp updatedAt = 5;
+  google.protobuf.Timestamp created_at = 4;
+  google.protobuf.Timestamp updated_at = 5;
+}
+
+message ListProductsResponse {
+  repeated Product products = 1;
 }

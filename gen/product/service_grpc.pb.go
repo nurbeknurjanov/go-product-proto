@@ -30,11 +30,11 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type ProductsServiceClient interface {
-	Create(ctx context.Context, in *CreateRequest, opts ...grpc.CallOption) (*Product, error)
-	Get(ctx context.Context, in *GetRequest, opts ...grpc.CallOption) (*Product, error)
-	Update(ctx context.Context, in *UpdateRequest, opts ...grpc.CallOption) (*Product, error)
-	Delete(ctx context.Context, in *DeleteRequest, opts ...grpc.CallOption) (*Product, error)
-	List(ctx context.Context, in *FilterRequest, opts ...grpc.CallOption) (*Product, error)
+	Create(ctx context.Context, in *CreateProductRequest, opts ...grpc.CallOption) (*Product, error)
+	Get(ctx context.Context, in *GetProductRequest, opts ...grpc.CallOption) (*Product, error)
+	Update(ctx context.Context, in *UpdateProductRequest, opts ...grpc.CallOption) (*Product, error)
+	Delete(ctx context.Context, in *DeleteProductRequest, opts ...grpc.CallOption) (*Product, error)
+	List(ctx context.Context, in *ListProductsRequest, opts ...grpc.CallOption) (*ListProductsResponse, error)
 }
 
 type productsServiceClient struct {
@@ -45,7 +45,7 @@ func NewProductsServiceClient(cc grpc.ClientConnInterface) ProductsServiceClient
 	return &productsServiceClient{cc}
 }
 
-func (c *productsServiceClient) Create(ctx context.Context, in *CreateRequest, opts ...grpc.CallOption) (*Product, error) {
+func (c *productsServiceClient) Create(ctx context.Context, in *CreateProductRequest, opts ...grpc.CallOption) (*Product, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(Product)
 	err := c.cc.Invoke(ctx, ProductsService_Create_FullMethodName, in, out, cOpts...)
@@ -55,7 +55,7 @@ func (c *productsServiceClient) Create(ctx context.Context, in *CreateRequest, o
 	return out, nil
 }
 
-func (c *productsServiceClient) Get(ctx context.Context, in *GetRequest, opts ...grpc.CallOption) (*Product, error) {
+func (c *productsServiceClient) Get(ctx context.Context, in *GetProductRequest, opts ...grpc.CallOption) (*Product, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(Product)
 	err := c.cc.Invoke(ctx, ProductsService_Get_FullMethodName, in, out, cOpts...)
@@ -65,7 +65,7 @@ func (c *productsServiceClient) Get(ctx context.Context, in *GetRequest, opts ..
 	return out, nil
 }
 
-func (c *productsServiceClient) Update(ctx context.Context, in *UpdateRequest, opts ...grpc.CallOption) (*Product, error) {
+func (c *productsServiceClient) Update(ctx context.Context, in *UpdateProductRequest, opts ...grpc.CallOption) (*Product, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(Product)
 	err := c.cc.Invoke(ctx, ProductsService_Update_FullMethodName, in, out, cOpts...)
@@ -75,7 +75,7 @@ func (c *productsServiceClient) Update(ctx context.Context, in *UpdateRequest, o
 	return out, nil
 }
 
-func (c *productsServiceClient) Delete(ctx context.Context, in *DeleteRequest, opts ...grpc.CallOption) (*Product, error) {
+func (c *productsServiceClient) Delete(ctx context.Context, in *DeleteProductRequest, opts ...grpc.CallOption) (*Product, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(Product)
 	err := c.cc.Invoke(ctx, ProductsService_Delete_FullMethodName, in, out, cOpts...)
@@ -85,9 +85,9 @@ func (c *productsServiceClient) Delete(ctx context.Context, in *DeleteRequest, o
 	return out, nil
 }
 
-func (c *productsServiceClient) List(ctx context.Context, in *FilterRequest, opts ...grpc.CallOption) (*Product, error) {
+func (c *productsServiceClient) List(ctx context.Context, in *ListProductsRequest, opts ...grpc.CallOption) (*ListProductsResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(Product)
+	out := new(ListProductsResponse)
 	err := c.cc.Invoke(ctx, ProductsService_List_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
@@ -99,11 +99,11 @@ func (c *productsServiceClient) List(ctx context.Context, in *FilterRequest, opt
 // All implementations must embed UnimplementedProductsServiceServer
 // for forward compatibility.
 type ProductsServiceServer interface {
-	Create(context.Context, *CreateRequest) (*Product, error)
-	Get(context.Context, *GetRequest) (*Product, error)
-	Update(context.Context, *UpdateRequest) (*Product, error)
-	Delete(context.Context, *DeleteRequest) (*Product, error)
-	List(context.Context, *FilterRequest) (*Product, error)
+	Create(context.Context, *CreateProductRequest) (*Product, error)
+	Get(context.Context, *GetProductRequest) (*Product, error)
+	Update(context.Context, *UpdateProductRequest) (*Product, error)
+	Delete(context.Context, *DeleteProductRequest) (*Product, error)
+	List(context.Context, *ListProductsRequest) (*ListProductsResponse, error)
 	mustEmbedUnimplementedProductsServiceServer()
 }
 
@@ -114,19 +114,19 @@ type ProductsServiceServer interface {
 // pointer dereference when methods are called.
 type UnimplementedProductsServiceServer struct{}
 
-func (UnimplementedProductsServiceServer) Create(context.Context, *CreateRequest) (*Product, error) {
+func (UnimplementedProductsServiceServer) Create(context.Context, *CreateProductRequest) (*Product, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method Create not implemented")
 }
-func (UnimplementedProductsServiceServer) Get(context.Context, *GetRequest) (*Product, error) {
+func (UnimplementedProductsServiceServer) Get(context.Context, *GetProductRequest) (*Product, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method Get not implemented")
 }
-func (UnimplementedProductsServiceServer) Update(context.Context, *UpdateRequest) (*Product, error) {
+func (UnimplementedProductsServiceServer) Update(context.Context, *UpdateProductRequest) (*Product, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method Update not implemented")
 }
-func (UnimplementedProductsServiceServer) Delete(context.Context, *DeleteRequest) (*Product, error) {
+func (UnimplementedProductsServiceServer) Delete(context.Context, *DeleteProductRequest) (*Product, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method Delete not implemented")
 }
-func (UnimplementedProductsServiceServer) List(context.Context, *FilterRequest) (*Product, error) {
+func (UnimplementedProductsServiceServer) List(context.Context, *ListProductsRequest) (*ListProductsResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method List not implemented")
 }
 func (UnimplementedProductsServiceServer) mustEmbedUnimplementedProductsServiceServer() {}
@@ -151,7 +151,7 @@ func RegisterProductsServiceServer(s grpc.ServiceRegistrar, srv ProductsServiceS
 }
 
 func _ProductsService_Create_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(CreateRequest)
+	in := new(CreateProductRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
@@ -163,13 +163,13 @@ func _ProductsService_Create_Handler(srv interface{}, ctx context.Context, dec f
 		FullMethod: ProductsService_Create_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(ProductsServiceServer).Create(ctx, req.(*CreateRequest))
+		return srv.(ProductsServiceServer).Create(ctx, req.(*CreateProductRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
 func _ProductsService_Get_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(GetRequest)
+	in := new(GetProductRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
@@ -181,13 +181,13 @@ func _ProductsService_Get_Handler(srv interface{}, ctx context.Context, dec func
 		FullMethod: ProductsService_Get_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(ProductsServiceServer).Get(ctx, req.(*GetRequest))
+		return srv.(ProductsServiceServer).Get(ctx, req.(*GetProductRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
 func _ProductsService_Update_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(UpdateRequest)
+	in := new(UpdateProductRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
@@ -199,13 +199,13 @@ func _ProductsService_Update_Handler(srv interface{}, ctx context.Context, dec f
 		FullMethod: ProductsService_Update_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(ProductsServiceServer).Update(ctx, req.(*UpdateRequest))
+		return srv.(ProductsServiceServer).Update(ctx, req.(*UpdateProductRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
 func _ProductsService_Delete_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(DeleteRequest)
+	in := new(DeleteProductRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
@@ -217,13 +217,13 @@ func _ProductsService_Delete_Handler(srv interface{}, ctx context.Context, dec f
 		FullMethod: ProductsService_Delete_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(ProductsServiceServer).Delete(ctx, req.(*DeleteRequest))
+		return srv.(ProductsServiceServer).Delete(ctx, req.(*DeleteProductRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
 func _ProductsService_List_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(FilterRequest)
+	in := new(ListProductsRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
@@ -235,7 +235,7 @@ func _ProductsService_List_Handler(srv interface{}, ctx context.Context, dec fun
 		FullMethod: ProductsService_List_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(ProductsServiceServer).List(ctx, req.(*FilterRequest))
+		return srv.(ProductsServiceServer).List(ctx, req.(*ListProductsRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
