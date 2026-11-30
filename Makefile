@@ -20,3 +20,5 @@ proto-web:
 #-I это сокращение --proto_path
 
 #npm install --save-dev google-protobuf protoc-gen-grpc-web  protoc-gen-js
+#git tag v0.1.1
+#git push origin main --tags
