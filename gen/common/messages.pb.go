@@ -240,6 +240,50 @@ func (x *TokenResponse) GetToken() string {
 	return ""
 }
 
+type Person struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Name          string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Person) Reset() {
+	*x = Person{}
+	mi := &file_common_messages_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Person) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Person) ProtoMessage() {}
+
+func (x *Person) ProtoReflect() protoreflect.Message {
+	mi := &file_common_messages_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Person.ProtoReflect.Descriptor instead.
+func (*Person) Descriptor() ([]byte, []int) {
+	return file_common_messages_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *Person) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
 type HelloMessage struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	Id    int32                  `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
@@ -251,17 +295,17 @@ type HelloMessage struct {
 	// произвольное JSON-подобное значение: число, строка, bool, null, список, объект
 	B *structpb.Value `protobuf:"bytes,6,opt,name=b,proto3" json:"b,omitempty"`
 	// произвольный JSON-объект (map[string]any)
-	Meta          *structpb.Struct       `protobuf:"bytes,7,opt,name=meta,proto3" json:"meta,omitempty"`
+	M             *structpb.Struct       `protobuf:"bytes,7,opt,name=m,proto3" json:"m,omitempty"`
 	Status        Status                 `protobuf:"varint,8,opt,name=status,proto3,enum=common.v1.Status" json:"status,omitempty"`
 	Time          *timestamppb.Timestamp `protobuf:"bytes,9,opt,name=time,proto3" json:"time,omitempty"`
-	Id10          float32                `protobuf:"fixed32,10,opt,name=id10,proto3" json:"id10,omitempty"`
+	Person        *Person                `protobuf:"bytes,10,opt,name=person,proto3" json:"person,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *HelloMessage) Reset() {
 	*x = HelloMessage{}
-	mi := &file_common_messages_proto_msgTypes[3]
+	mi := &file_common_messages_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -273,7 +317,7 @@ func (x *HelloMessage) String() string {
 func (*HelloMessage) ProtoMessage() {}
 
 func (x *HelloMessage) ProtoReflect() protoreflect.Message {
-	mi := &file_common_messages_proto_msgTypes[3]
+	mi := &file_common_messages_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -286,7 +330,7 @@ func (x *HelloMessage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use HelloMessage.ProtoReflect.Descriptor instead.
 func (*HelloMessage) Descriptor() ([]byte, []int) {
-	return file_common_messages_proto_rawDescGZIP(), []int{3}
+	return file_common_messages_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *HelloMessage) GetId() int32 {
@@ -331,9 +375,9 @@ func (x *HelloMessage) GetB() *structpb.Value {
 	return nil
 }
 
-func (x *HelloMessage) GetMeta() *structpb.Struct {
+func (x *HelloMessage) GetM() *structpb.Struct {
 	if x != nil {
-		return x.Meta
+		return x.M
 	}
 	return nil
 }
@@ -352,11 +396,11 @@ func (x *HelloMessage) GetTime() *timestamppb.Timestamp {
 	return nil
 }
 
-func (x *HelloMessage) GetId10() float32 {
+func (x *HelloMessage) GetPerson() *Person {
 	if x != nil {
-		return x.Id10
+		return x.Person
 	}
-	return 0
+	return nil
 }
 
 var File_common_messages_proto protoreflect.FileDescriptor
@@ -376,19 +420,21 @@ const file_common_messages_proto_rawDesc = "" +
 	"\n" +
 	"page_count\x18\x04 \x01(\x05R\tpageCount\"%\n" +
 	"\rTokenResponse\x12\x14\n" +
-	"\x05token\x18\x01 \x01(\tR\x05token\"\xba\x02\n" +
+	"\x05token\x18\x01 \x01(\tR\x05token\"\x1c\n" +
+	"\x06Person\x12\x12\n" +
+	"\x04name\x18\x01 \x01(\tR\x04name\"\xcb\x02\n" +
 	"\fHelloMessage\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\x05R\x02id\x12\x10\n" +
 	"\x03id2\x18\x02 \x01(\x03R\x03id2\x12\x10\n" +
 	"\x03id3\x18\x03 \x01(\x01R\x03id3\x12\x10\n" +
 	"\x03id4\x18\x04 \x01(\x02R\x03id4\x12\"\n" +
 	"\x01a\x18\x05 \x01(\v2\x14.google.protobuf.AnyR\x01a\x12$\n" +
-	"\x01b\x18\x06 \x01(\v2\x16.google.protobuf.ValueR\x01b\x12+\n" +
-	"\x04meta\x18\a \x01(\v2\x17.google.protobuf.StructR\x04meta\x12)\n" +
+	"\x01b\x18\x06 \x01(\v2\x16.google.protobuf.ValueR\x01b\x12%\n" +
+	"\x01m\x18\a \x01(\v2\x17.google.protobuf.StructR\x01m\x12)\n" +
 	"\x06status\x18\b \x01(\x0e2\x11.common.v1.StatusR\x06status\x12.\n" +
-	"\x04time\x18\t \x01(\v2\x1a.google.protobuf.TimestampR\x04time\x12\x12\n" +
-	"\x04id10\x18\n" +
-	" \x01(\x02R\x04id10*[\n" +
+	"\x04time\x18\t \x01(\v2\x1a.google.protobuf.TimestampR\x04time\x12)\n" +
+	"\x06person\x18\n" +
+	" \x01(\v2\x11.common.v1.PersonR\x06person*[\n" +
 	"\x06Status\x12\x16\n" +
 	"\x12STATUS_UNSPECIFIED\x10\x00\x12\x11\n" +
 	"\rSTATUS_ACTIVE\x10\x01\x12\x12\n" +
@@ -408,29 +454,31 @@ func file_common_messages_proto_rawDescGZIP() []byte {
 }
 
 var file_common_messages_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_common_messages_proto_msgTypes = make([]protoimpl.MessageInfo, 4)
+var file_common_messages_proto_msgTypes = make([]protoimpl.MessageInfo, 5)
 var file_common_messages_proto_goTypes = []any{
 	(Status)(0),                   // 0: common.v1.Status
 	(*PaginationRequest)(nil),     // 1: common.v1.PaginationRequest
 	(*PaginationResponse)(nil),    // 2: common.v1.PaginationResponse
 	(*TokenResponse)(nil),         // 3: common.v1.TokenResponse
-	(*HelloMessage)(nil),          // 4: common.v1.HelloMessage
-	(*anypb.Any)(nil),             // 5: google.protobuf.Any
-	(*structpb.Value)(nil),        // 6: google.protobuf.Value
-	(*structpb.Struct)(nil),       // 7: google.protobuf.Struct
-	(*timestamppb.Timestamp)(nil), // 8: google.protobuf.Timestamp
+	(*Person)(nil),                // 4: common.v1.Person
+	(*HelloMessage)(nil),          // 5: common.v1.HelloMessage
+	(*anypb.Any)(nil),             // 6: google.protobuf.Any
+	(*structpb.Value)(nil),        // 7: google.protobuf.Value
+	(*structpb.Struct)(nil),       // 8: google.protobuf.Struct
+	(*timestamppb.Timestamp)(nil), // 9: google.protobuf.Timestamp
 }
 var file_common_messages_proto_depIdxs = []int32{
-	5, // 0: common.v1.HelloMessage.a:type_name -> google.protobuf.Any
-	6, // 1: common.v1.HelloMessage.b:type_name -> google.protobuf.Value
-	7, // 2: common.v1.HelloMessage.meta:type_name -> google.protobuf.Struct
+	6, // 0: common.v1.HelloMessage.a:type_name -> google.protobuf.Any
+	7, // 1: common.v1.HelloMessage.b:type_name -> google.protobuf.Value
+	8, // 2: common.v1.HelloMessage.m:type_name -> google.protobuf.Struct
 	0, // 3: common.v1.HelloMessage.status:type_name -> common.v1.Status
-	8, // 4: common.v1.HelloMessage.time:type_name -> google.protobuf.Timestamp
-	5, // [5:5] is the sub-list for method output_type
-	5, // [5:5] is the sub-list for method input_type
-	5, // [5:5] is the sub-list for extension type_name
-	5, // [5:5] is the sub-list for extension extendee
-	0, // [0:5] is the sub-list for field type_name
+	9, // 4: common.v1.HelloMessage.time:type_name -> google.protobuf.Timestamp
+	4, // 5: common.v1.HelloMessage.person:type_name -> common.v1.Person
+	6, // [6:6] is the sub-list for method output_type
+	6, // [6:6] is the sub-list for method input_type
+	6, // [6:6] is the sub-list for extension type_name
+	6, // [6:6] is the sub-list for extension extendee
+	0, // [0:6] is the sub-list for field type_name
 }
 
 func init() { file_common_messages_proto_init() }
@@ -444,7 +492,7 @@ func file_common_messages_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_common_messages_proto_rawDesc), len(file_common_messages_proto_rawDesc)),
 			NumEnums:      1,
-			NumMessages:   4,
+			NumMessages:   5,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

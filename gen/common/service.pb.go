@@ -25,23 +25,27 @@ var File_common_service_proto protoreflect.FileDescriptor
 
 const file_common_service_proto_rawDesc = "" +
 	"\n" +
-	"\x14common/service.proto\x12\tcommon.v1\x1a\x1bgoogle/protobuf/empty.proto\x1a\x15common/messages.proto2\x94\x01\n" +
+	"\x14common/service.proto\x12\tcommon.v1\x1a\x1bgoogle/protobuf/empty.proto\x1a\x15common/messages.proto2\xd6\x01\n" +
 	"\rCommonService\x12D\n" +
 	"\x0eGetAccessToken\x12\x16.google.protobuf.Empty\x1a\x18.common.v1.TokenResponse\"\x00\x12=\n" +
-	"\bGetHello\x12\x16.google.protobuf.Empty\x1a\x17.common.v1.HelloMessage\"\x00BCZAgithub.com/nurbeknurjanov/go-product-proto/gen/common/v1;commonv1b\x06proto3"
+	"\bGetHello\x12\x16.google.protobuf.Empty\x1a\x17.common.v1.HelloMessage\"\x00\x12@\n" +
+	"\n" +
+	"GetTheSame\x12\x17.common.v1.HelloMessage\x1a\x17.common.v1.HelloMessage\"\x00BCZAgithub.com/nurbeknurjanov/go-product-proto/gen/common/v1;commonv1b\x06proto3"
 
 var file_common_service_proto_goTypes = []any{
 	(*emptypb.Empty)(nil), // 0: google.protobuf.Empty
-	(*TokenResponse)(nil), // 1: common.v1.TokenResponse
-	(*HelloMessage)(nil),  // 2: common.v1.HelloMessage
+	(*HelloMessage)(nil),  // 1: common.v1.HelloMessage
+	(*TokenResponse)(nil), // 2: common.v1.TokenResponse
 }
 var file_common_service_proto_depIdxs = []int32{
 	0, // 0: common.v1.CommonService.GetAccessToken:input_type -> google.protobuf.Empty
 	0, // 1: common.v1.CommonService.GetHello:input_type -> google.protobuf.Empty
-	1, // 2: common.v1.CommonService.GetAccessToken:output_type -> common.v1.TokenResponse
-	2, // 3: common.v1.CommonService.GetHello:output_type -> common.v1.HelloMessage
-	2, // [2:4] is the sub-list for method output_type
-	0, // [0:2] is the sub-list for method input_type
+	1, // 2: common.v1.CommonService.GetTheSame:input_type -> common.v1.HelloMessage
+	2, // 3: common.v1.CommonService.GetAccessToken:output_type -> common.v1.TokenResponse
+	1, // 4: common.v1.CommonService.GetHello:output_type -> common.v1.HelloMessage
+	1, // 5: common.v1.CommonService.GetTheSame:output_type -> common.v1.HelloMessage
+	3, // [3:6] is the sub-list for method output_type
+	0, // [0:3] is the sub-list for method input_type
 	0, // [0:0] is the sub-list for extension type_name
 	0, // [0:0] is the sub-list for extension extendee
 	0, // [0:0] is the sub-list for field type_name

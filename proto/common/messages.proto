@@ -32,6 +32,10 @@ enum Status {
   STATUS_DELETED     = 3;
 }
 
+message Person {
+  string name = 1;
+}
+
 message HelloMessage {
   int32 id = 1;
   int64 id2 = 2;
@@ -45,9 +49,9 @@ message HelloMessage {
   google.protobuf.Value b = 6;
 
   // произвольный JSON-объект (map[string]any)
-  google.protobuf.Struct meta = 7;
+  google.protobuf.Struct m = 7;
 
   Status status = 8;
   google.protobuf.Timestamp time = 9;
-  float id10 = 10;
+  Person person = 10;
 }
