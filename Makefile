@@ -4,6 +4,8 @@ proto:
 	  --proto_path=proto \
 	  --go_out=gen \
 	  --go-grpc_out=gen \
+	  --go_opt=paths=source_relative \
+      --go-grpc_opt=paths=source_relative \
       proto/*/*.proto
 
 .PHONY: proto-web
@@ -20,3 +22,11 @@ proto-web:
 #npm install --save-dev google-protobuf protoc-gen-grpc-web  protoc-gen-js
 #git tag v0.1.1
 #git push origin main --tags
+#--go_out=.
+
+#--go_opt=module=github.com/nurbeknurjanov/go-product-proto/gen \
+#--go-grpc_opt=module=github.com/nurbeknurjanov/go-product-proto/gen \
+
+#source_relative игнорит v1 папку и весь путь go_package
+#--go_opt=paths=source_relative \
+#--go-grpc_opt=paths=source_relative \

@@ -1,9 +1,11 @@
 syntax = "proto3";
 
 package common.v1;
-
-option go_package = "./gen/common/v1;commonv1";
-//option go_package = "github.com/nurbeknurjanov/go-product-proto/gen/common/v1;commonv1";
+//commonv1 влияет на сгенеренные pb.go файлы и в репах можно читать через название папки
+// либо через commonv1.PaginationRequest
+// но через папку ты привязываешься к v1
+//option go_package = "./common/v1;commonv1";
+option go_package = "github.com/nurbeknurjanov/go-product-proto/gen/common/v1;commonv1";
 
 import "google/protobuf/empty.proto";
 import "common/messages.proto";
