@@ -1,8 +1,8 @@
 syntax = "proto3";
 
-package common;
+package common.v1;
 
-option go_package = "github.com/nurbeknurjanov/go-product-proto/gen/common";
+option go_package = "github.com/nurbeknurjanov/go-product-proto/gen/common/v1;commonv1";
 
 import "google/protobuf/empty.proto";
 import "common/messages.proto";

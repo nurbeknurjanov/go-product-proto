@@ -31,10 +31,10 @@ message FilterParams{
 }
 message UsersRequest {
   FilterParams filter_params = 1;
-  common.PaginationRequest pagination_params = 2;
+  common.v1.PaginationRequest pagination_params = 2;
 }
 
 message UsersResponse {
   repeated User users = 1;
-  common.PaginationResponse pagination_params = 2;
+  common.v1.PaginationResponse pagination_params = 2;
 }
