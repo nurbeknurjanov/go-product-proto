@@ -20,139 +20,139 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	Common_GetAccessToken_FullMethodName = "/common.v1.Common/GetAccessToken"
-	Common_GetHello_FullMethodName       = "/common.v1.Common/GetHello"
+	CommonService_GetAccessToken_FullMethodName = "/common.v1.CommonService/GetAccessToken"
+	CommonService_GetHello_FullMethodName       = "/common.v1.CommonService/GetHello"
 )
 
-// CommonClient is the client API for Common service.
+// CommonServiceClient is the client API for CommonService service.
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
-type CommonClient interface {
+type CommonServiceClient interface {
 	GetAccessToken(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*TokenResponse, error)
 	GetHello(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*HelloMessage, error)
 }
 
-type commonClient struct {
+type commonServiceClient struct {
 	cc grpc.ClientConnInterface
 }
 
-func NewCommonClient(cc grpc.ClientConnInterface) CommonClient {
-	return &commonClient{cc}
+func NewCommonServiceClient(cc grpc.ClientConnInterface) CommonServiceClient {
+	return &commonServiceClient{cc}
 }
 
-func (c *commonClient) GetAccessToken(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*TokenResponse, error) {
+func (c *commonServiceClient) GetAccessToken(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*TokenResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(TokenResponse)
-	err := c.cc.Invoke(ctx, Common_GetAccessToken_FullMethodName, in, out, cOpts...)
+	err := c.cc.Invoke(ctx, CommonService_GetAccessToken_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-func (c *commonClient) GetHello(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*HelloMessage, error) {
+func (c *commonServiceClient) GetHello(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*HelloMessage, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(HelloMessage)
-	err := c.cc.Invoke(ctx, Common_GetHello_FullMethodName, in, out, cOpts...)
+	err := c.cc.Invoke(ctx, CommonService_GetHello_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-// CommonServer is the server API for Common service.
-// All implementations must embed UnimplementedCommonServer
+// CommonServiceServer is the server API for CommonService service.
+// All implementations must embed UnimplementedCommonServiceServer
 // for forward compatibility.
-type CommonServer interface {
+type CommonServiceServer interface {
 	GetAccessToken(context.Context, *emptypb.Empty) (*TokenResponse, error)
 	GetHello(context.Context, *emptypb.Empty) (*HelloMessage, error)
-	mustEmbedUnimplementedCommonServer()
+	mustEmbedUnimplementedCommonServiceServer()
 }
 
-// UnimplementedCommonServer must be embedded to have
+// UnimplementedCommonServiceServer must be embedded to have
 // forward compatible implementations.
 //
 // NOTE: this should be embedded by value instead of pointer to avoid a nil
 // pointer dereference when methods are called.
-type UnimplementedCommonServer struct{}
+type UnimplementedCommonServiceServer struct{}
 
-func (UnimplementedCommonServer) GetAccessToken(context.Context, *emptypb.Empty) (*TokenResponse, error) {
+func (UnimplementedCommonServiceServer) GetAccessToken(context.Context, *emptypb.Empty) (*TokenResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetAccessToken not implemented")
 }
-func (UnimplementedCommonServer) GetHello(context.Context, *emptypb.Empty) (*HelloMessage, error) {
+func (UnimplementedCommonServiceServer) GetHello(context.Context, *emptypb.Empty) (*HelloMessage, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetHello not implemented")
 }
-func (UnimplementedCommonServer) mustEmbedUnimplementedCommonServer() {}
-func (UnimplementedCommonServer) testEmbeddedByValue()                {}
+func (UnimplementedCommonServiceServer) mustEmbedUnimplementedCommonServiceServer() {}
+func (UnimplementedCommonServiceServer) testEmbeddedByValue()                       {}
 
-// UnsafeCommonServer may be embedded to opt out of forward compatibility for this service.
-// Use of this interface is not recommended, as added methods to CommonServer will
+// UnsafeCommonServiceServer may be embedded to opt out of forward compatibility for this service.
+// Use of this interface is not recommended, as added methods to CommonServiceServer will
 // result in compilation errors.
-type UnsafeCommonServer interface {
-	mustEmbedUnimplementedCommonServer()
+type UnsafeCommonServiceServer interface {
+	mustEmbedUnimplementedCommonServiceServer()
 }
 
-func RegisterCommonServer(s grpc.ServiceRegistrar, srv CommonServer) {
-	// If the following call panics, it indicates UnimplementedCommonServer was
+func RegisterCommonServiceServer(s grpc.ServiceRegistrar, srv CommonServiceServer) {
+	// If the following call panics, it indicates UnimplementedCommonServiceServer was
 	// embedded by pointer and is nil.  This will cause panics if an
 	// unimplemented method is ever invoked, so we test this at initialization
 	// time to prevent it from happening at runtime later due to I/O.
 	if t, ok := srv.(interface{ testEmbeddedByValue() }); ok {
 		t.testEmbeddedByValue()
 	}
-	s.RegisterService(&Common_ServiceDesc, srv)
+	s.RegisterService(&CommonService_ServiceDesc, srv)
 }
 
-func _Common_GetAccessToken_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _CommonService_GetAccessToken_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(emptypb.Empty)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(CommonServer).GetAccessToken(ctx, in)
+		return srv.(CommonServiceServer).GetAccessToken(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: Common_GetAccessToken_FullMethodName,
+		FullMethod: CommonService_GetAccessToken_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(CommonServer).GetAccessToken(ctx, req.(*emptypb.Empty))
+		return srv.(CommonServiceServer).GetAccessToken(ctx, req.(*emptypb.Empty))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Common_GetHello_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _CommonService_GetHello_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(emptypb.Empty)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(CommonServer).GetHello(ctx, in)
+		return srv.(CommonServiceServer).GetHello(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: Common_GetHello_FullMethodName,
+		FullMethod: CommonService_GetHello_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(CommonServer).GetHello(ctx, req.(*emptypb.Empty))
+		return srv.(CommonServiceServer).GetHello(ctx, req.(*emptypb.Empty))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-// Common_ServiceDesc is the grpc.ServiceDesc for Common service.
+// CommonService_ServiceDesc is the grpc.ServiceDesc for CommonService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
-var Common_ServiceDesc = grpc.ServiceDesc{
-	ServiceName: "common.v1.Common",
-	HandlerType: (*CommonServer)(nil),
+var CommonService_ServiceDesc = grpc.ServiceDesc{
+	ServiceName: "common.v1.CommonService",
+	HandlerType: (*CommonServiceServer)(nil),
 	Methods: []grpc.MethodDesc{
 		{
 			MethodName: "GetAccessToken",
-			Handler:    _Common_GetAccessToken_Handler,
+			Handler:    _CommonService_GetAccessToken_Handler,
 		},
 		{
 			MethodName: "GetHello",
-			Handler:    _Common_GetHello_Handler,
+			Handler:    _CommonService_GetHello_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

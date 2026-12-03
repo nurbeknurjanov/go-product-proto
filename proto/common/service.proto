@@ -7,7 +7,7 @@ option go_package = "github.com/nurbeknurjanov/go-product-proto/gen/common/v1;co
 import "google/protobuf/empty.proto";
 import "common/messages.proto";
 
-service Common{
+service CommonService {
   rpc GetAccessToken     (google.protobuf.Empty) returns  (TokenResponse) {};
   rpc GetHello     (google.protobuf.Empty) returns  (HelloMessage) {};
 }
