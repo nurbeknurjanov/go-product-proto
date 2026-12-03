@@ -383,7 +383,7 @@ const file_common_messages_proto_rawDesc = "" +
 	"\x12STATUS_UNSPECIFIED\x10\x00\x12\x11\n" +
 	"\rSTATUS_ACTIVE\x10\x01\x12\x12\n" +
 	"\x0eSTATUS_BLOCKED\x10\x02\x12\x12\n" +
-	"\x0eSTATUS_DELETED\x10\x03BCZAgithub.com/nurbeknurjanov/go-product-proto/gen/common/v1;commonv1b\x06proto3"
+	"\x0eSTATUS_DELETED\x10\x03B\x1aZ\x18./gen/common/v1;commonv1b\x06proto3"
 
 var (
 	file_common_messages_proto_rawDescOnce sync.Once

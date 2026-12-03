@@ -7,7 +7,7 @@
 package user
 
 import (
-	v1 "github.com/nurbeknurjanov/go-product-proto/gen/common/v1"
+	v1 "./gen/common/v1"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"

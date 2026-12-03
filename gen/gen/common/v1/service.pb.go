@@ -28,7 +28,7 @@ const file_common_service_proto_rawDesc = "" +
 	"\x14common/service.proto\x12\tcommon.v1\x1a\x1bgoogle/protobuf/empty.proto\x1a\x15common/messages.proto2\x94\x01\n" +
 	"\rCommonService\x12D\n" +
 	"\x0eGetAccessToken\x12\x16.google.protobuf.Empty\x1a\x18.common.v1.TokenResponse\"\x00\x12=\n" +
-	"\bGetHello\x12\x16.google.protobuf.Empty\x1a\x17.common.v1.HelloMessage\"\x00BCZAgithub.com/nurbeknurjanov/go-product-proto/gen/common/v1;commonv1b\x06proto3"
+	"\bGetHello\x12\x16.google.protobuf.Empty\x1a\x17.common.v1.HelloMessage\"\x00B\x1aZ\x18./gen/common/v1;commonv1b\x06proto3"
 
 var file_common_service_proto_goTypes = []any{
 	(*emptypb.Empty)(nil), // 0: google.protobuf.Empty

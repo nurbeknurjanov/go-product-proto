@@ -6,7 +6,7 @@ import "google/protobuf/struct.proto";
 
 package common.v1;//влияет на сам прото пакеты
 
-option go_package = "github.com/nurbeknurjanov/go-product-proto/gen/common/v1;commonv1";//влияет на го пакеты,
+option go_package = "./gen/common/v1;commonv1";//влияет на го пакеты,
 // ;common не обязательный, обычно как правило папка и пакет для удобства делают одинаковыми
 
 message PaginationRequest{
