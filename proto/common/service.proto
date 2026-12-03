@@ -9,4 +9,5 @@ import "common/messages.proto";
 
 service Common{
   rpc GetAccessToken     (google.protobuf.Empty) returns  (TokenResponse) {};
+  rpc GetHello     (google.protobuf.Empty) returns  (HelloMessage) {};
 }

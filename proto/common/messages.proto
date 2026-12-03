@@ -1,8 +1,12 @@
 syntax = "proto3";
 
+import "google/protobuf/timestamp.proto";
+import "google/protobuf/any.proto";
+import "google/protobuf/struct.proto";
+
 package common;//влияет на сам прото пакеты
 
-option go_package = "github.com/nurbeknurjanov/go-product-proto/gen/common;common";//влияет на го пакеты,
+option go_package = "github.com/nurbeknurjanov/go-product-proto/gen/common;koko";//влияет на го пакеты,
 // ;common не обязательный, обычно как правило папка и пакет для удобства делают одинаковыми
 
 message PaginationRequest{
@@ -19,4 +23,30 @@ message PaginationResponse{
 
 message TokenResponse {
   string token = 1;
+}
+
+enum Status {
+  STATUS_UNSPECIFIED = 0;  // первым обязательно идёт 0
+  STATUS_ACTIVE      = 1;
+  STATUS_BLOCKED     = 2;
+  STATUS_DELETED     = 3;
+}
+
+message HelloMessage {
+  int32 id = 1;
+  int64 id2 = 2;
+  double id3 = 3;
+  float id4 = 4;
+
+  // любое другое proto-сообщение
+  google.protobuf.Any a = 5;
+
+  // произвольное JSON-подобное значение: число, строка, bool, null, список, объект
+  google.protobuf.Value b = 6;
+
+  // произвольный JSON-объект (map[string]any)
+  google.protobuf.Struct meta = 7;
+
+  Status status = 8;
+  google.protobuf.Timestamp time = 9;
 }
