@@ -292,11 +292,11 @@ type HelloMessage struct {
 	Id3   float64                `protobuf:"fixed64,3,opt,name=id3,proto3" json:"id3,omitempty"`
 	Id4   float32                `protobuf:"fixed32,4,opt,name=id4,proto3" json:"id4,omitempty"`
 	// любое другое proto-сообщение
-	A *anypb.Any `protobuf:"bytes,5,opt,name=a,proto3" json:"a,omitempty"`
+	AnyProto *anypb.Any `protobuf:"bytes,5,opt,name=anyProto,proto3" json:"anyProto,omitempty"`
 	// произвольное JSON-подобное значение: число, строка, bool, null, список, объект
-	B *structpb.Value `protobuf:"bytes,6,opt,name=b,proto3" json:"b,omitempty"`
+	AnyGoValue *structpb.Value `protobuf:"bytes,6,opt,name=anyGoValue,proto3" json:"anyGoValue,omitempty"`
 	// произвольный JSON-объект (map[string]any)
-	M             *structpb.Struct       `protobuf:"bytes,7,opt,name=m,proto3" json:"m,omitempty"`
+	JsonValue     *structpb.Struct       `protobuf:"bytes,7,opt,name=jsonValue,proto3" json:"jsonValue,omitempty"`
 	Status        Status                 `protobuf:"varint,8,opt,name=status,proto3,enum=common.v1.Status" json:"status,omitempty"`
 	Time          *timestamppb.Timestamp `protobuf:"bytes,9,opt,name=time,proto3" json:"time,omitempty"`
 	Person        *Person                `protobuf:"bytes,10,opt,name=person,proto3" json:"person,omitempty"`
@@ -362,23 +362,23 @@ func (x *HelloMessage) GetId4() float32 {
 	return 0
 }
 
-func (x *HelloMessage) GetA() *anypb.Any {
+func (x *HelloMessage) GetAnyProto() *anypb.Any {
 	if x != nil {
-		return x.A
+		return x.AnyProto
 	}
 	return nil
 }
 
-func (x *HelloMessage) GetB() *structpb.Value {
+func (x *HelloMessage) GetAnyGoValue() *structpb.Value {
 	if x != nil {
-		return x.B
+		return x.AnyGoValue
 	}
 	return nil
 }
 
-func (x *HelloMessage) GetM() *structpb.Struct {
+func (x *HelloMessage) GetJsonValue() *structpb.Struct {
 	if x != nil {
-		return x.M
+		return x.JsonValue
 	}
 	return nil
 }
@@ -423,15 +423,17 @@ const file_common_messages_proto_rawDesc = "" +
 	"\rTokenResponse\x12\x14\n" +
 	"\x05token\x18\x01 \x01(\tR\x05token\"\x1c\n" +
 	"\x06Person\x12\x12\n" +
-	"\x04name\x18\x01 \x01(\tR\x04name\"\xcb\x02\n" +
+	"\x04name\x18\x01 \x01(\tR\x04name\"\xfb\x02\n" +
 	"\fHelloMessage\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\x05R\x02id\x12\x10\n" +
 	"\x03id2\x18\x02 \x01(\x03R\x03id2\x12\x10\n" +
 	"\x03id3\x18\x03 \x01(\x01R\x03id3\x12\x10\n" +
-	"\x03id4\x18\x04 \x01(\x02R\x03id4\x12\"\n" +
-	"\x01a\x18\x05 \x01(\v2\x14.google.protobuf.AnyR\x01a\x12$\n" +
-	"\x01b\x18\x06 \x01(\v2\x16.google.protobuf.ValueR\x01b\x12%\n" +
-	"\x01m\x18\a \x01(\v2\x17.google.protobuf.StructR\x01m\x12)\n" +
+	"\x03id4\x18\x04 \x01(\x02R\x03id4\x120\n" +
+	"\banyProto\x18\x05 \x01(\v2\x14.google.protobuf.AnyR\banyProto\x126\n" +
+	"\n" +
+	"anyGoValue\x18\x06 \x01(\v2\x16.google.protobuf.ValueR\n" +
+	"anyGoValue\x125\n" +
+	"\tjsonValue\x18\a \x01(\v2\x17.google.protobuf.StructR\tjsonValue\x12)\n" +
 	"\x06status\x18\b \x01(\x0e2\x11.common.v1.StatusR\x06status\x12.\n" +
 	"\x04time\x18\t \x01(\v2\x1a.google.protobuf.TimestampR\x04time\x12)\n" +
 	"\x06person\x18\n" +
@@ -469,9 +471,9 @@ var file_common_messages_proto_goTypes = []any{
 	(*timestamppb.Timestamp)(nil), // 9: google.protobuf.Timestamp
 }
 var file_common_messages_proto_depIdxs = []int32{
-	6, // 0: common.v1.HelloMessage.a:type_name -> google.protobuf.Any
-	7, // 1: common.v1.HelloMessage.b:type_name -> google.protobuf.Value
-	8, // 2: common.v1.HelloMessage.m:type_name -> google.protobuf.Struct
+	6, // 0: common.v1.HelloMessage.anyProto:type_name -> google.protobuf.Any
+	7, // 1: common.v1.HelloMessage.anyGoValue:type_name -> google.protobuf.Value
+	8, // 2: common.v1.HelloMessage.jsonValue:type_name -> google.protobuf.Struct
 	0, // 3: common.v1.HelloMessage.status:type_name -> common.v1.Status
 	9, // 4: common.v1.HelloMessage.time:type_name -> google.protobuf.Timestamp
 	4, // 5: common.v1.HelloMessage.person:type_name -> common.v1.Person

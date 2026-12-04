@@ -44,13 +44,13 @@ message HelloMessage {
   float id4 = 4;
 
   // любое другое proto-сообщение
-  google.protobuf.Any a = 5;
+  google.protobuf.Any anyProto = 5;
 
   // произвольное JSON-подобное значение: число, строка, bool, null, список, объект
-  google.protobuf.Value b = 6;
+  google.protobuf.Value anyGoValue = 6;
 
   // произвольный JSON-объект (map[string]any)
-  google.protobuf.Struct m = 7;
+  google.protobuf.Struct jsonValue = 7;
 
   Status status = 8;
   google.protobuf.Timestamp time = 9;
