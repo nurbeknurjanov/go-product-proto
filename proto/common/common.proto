@@ -9,10 +9,18 @@ option go_package = "github.com/nurbeknurjanov/go-product-proto/gen/common/v1;co
 
 import "google/protobuf/empty.proto";
 import "common/messages.proto";
+import "google/api/annotations.proto";
 
 service CommonService {
   rpc GetAccessToken     (google.protobuf.Empty) returns  (TokenResponse) {};
   rpc GetHello     (google.protobuf.Empty) returns  (HelloMessage) {};
   rpc GetTheSame     (HelloMessage) returns  (HelloMessage) {};
-  rpc GetTest     (TestMessage) returns  (TestMessage) {};
+  //rpc GetTest     (TestMessage) returns  (TestMessage) {};
+  rpc GetTest     (TestMessage) returns  (TestMessage) {
+    option (google.api.http) = {
+      get: "/v1/tests/{id}"
+    };
+  };
 }
+
+//    option (google.api.http) = {get: "/v1/some-path"};
