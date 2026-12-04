@@ -415,7 +415,7 @@ func (x *HelloMessage) GetPerson() *Person {
 type TestMessage struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Id            int64                  `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
-	Name          *string                `protobuf:"bytes,2,opt,name=name,proto3,oneof" json:"name,omitempty"`
+	SurName       *string                `protobuf:"bytes,2,opt,name=sur_name,json=surName,proto3,oneof" json:"sur_name,omitempty"`
 	Status        Status                 `protobuf:"varint,3,opt,name=status,proto3,enum=common.v1.Status" json:"status,omitempty"`
 	Time          *timestamppb.Timestamp `protobuf:"bytes,4,opt,name=time,proto3" json:"time,omitempty"`
 	Person        *Person                `protobuf:"bytes,5,opt,name=person,proto3" json:"person,omitempty"`
@@ -461,9 +461,9 @@ func (x *TestMessage) GetId() int64 {
 	return 0
 }
 
-func (x *TestMessage) GetName() string {
-	if x != nil && x.Name != nil {
-		return *x.Name
+func (x *TestMessage) GetSurName() string {
+	if x != nil && x.SurName != nil {
+		return *x.SurName
 	}
 	return ""
 }
@@ -531,15 +531,15 @@ const file_common_messages_proto_rawDesc = "" +
 	"\x06status\x18\b \x01(\x0e2\x11.common.v1.StatusR\x06status\x12.\n" +
 	"\x04time\x18\t \x01(\v2\x1a.google.protobuf.TimestampR\x04time\x12)\n" +
 	"\x06person\x18\n" +
-	" \x01(\v2\x11.common.v1.PersonR\x06person\"\xd7\x01\n" +
+	" \x01(\v2\x11.common.v1.PersonR\x06person\"\xe2\x01\n" +
 	"\vTestMessage\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\x03R\x02id\x12\x17\n" +
-	"\x04name\x18\x02 \x01(\tH\x00R\x04name\x88\x01\x01\x12)\n" +
+	"\x02id\x18\x01 \x01(\x03R\x02id\x12\x1e\n" +
+	"\bsur_name\x18\x02 \x01(\tH\x00R\asurName\x88\x01\x01\x12)\n" +
 	"\x06status\x18\x03 \x01(\x0e2\x11.common.v1.StatusR\x06status\x12.\n" +
 	"\x04time\x18\x04 \x01(\v2\x1a.google.protobuf.TimestampR\x04time\x12)\n" +
 	"\x06person\x18\x05 \x01(\v2\x11.common.v1.PersonR\x06person\x12\x10\n" +
-	"\x03arr\x18\x06 \x03(\x03R\x03arrB\a\n" +
-	"\x05_name*[\n" +
+	"\x03arr\x18\x06 \x03(\x03R\x03arrB\v\n" +
+	"\t_sur_name*[\n" +
 	"\x06Status\x12\x16\n" +
 	"\x12STATUS_UNSPECIFIED\x10\x00\x12\x11\n" +
 	"\rSTATUS_ACTIVE\x10\x01\x12\x12\n" +
