@@ -22,5 +22,3 @@ service CommonService {
     };
   };
 }
-
-//    option (google.api.http) = {get: "/v1/some-path"};
