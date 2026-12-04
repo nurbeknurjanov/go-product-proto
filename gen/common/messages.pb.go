@@ -244,6 +244,7 @@ func (x *TokenResponse) GetToken() string {
 type Person struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Name          string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	Age           *int64                 `protobuf:"varint,2,opt,name=age,proto3,oneof" json:"age,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -283,6 +284,13 @@ func (x *Person) GetName() string {
 		return x.Name
 	}
 	return ""
+}
+
+func (x *Person) GetAge() int64 {
+	if x != nil && x.Age != nil {
+		return *x.Age
+	}
+	return 0
 }
 
 type HelloMessage struct {
@@ -407,9 +415,11 @@ func (x *HelloMessage) GetPerson() *Person {
 type TestMessage struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Id            int64                  `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
-	Status        Status                 `protobuf:"varint,8,opt,name=status,proto3,enum=common.v1.Status" json:"status,omitempty"`
-	Time          *timestamppb.Timestamp `protobuf:"bytes,9,opt,name=time,proto3" json:"time,omitempty"`
-	Person        *Person                `protobuf:"bytes,10,opt,name=person,proto3" json:"person,omitempty"`
+	Name          *string                `protobuf:"bytes,2,opt,name=name,proto3,oneof" json:"name,omitempty"`
+	Status        Status                 `protobuf:"varint,3,opt,name=status,proto3,enum=common.v1.Status" json:"status,omitempty"`
+	Time          *timestamppb.Timestamp `protobuf:"bytes,4,opt,name=time,proto3" json:"time,omitempty"`
+	Person        *Person                `protobuf:"bytes,5,opt,name=person,proto3" json:"person,omitempty"`
+	Arr           []int64                `protobuf:"varint,6,rep,packed,name=arr,proto3" json:"arr,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -451,6 +461,13 @@ func (x *TestMessage) GetId() int64 {
 	return 0
 }
 
+func (x *TestMessage) GetName() string {
+	if x != nil && x.Name != nil {
+		return *x.Name
+	}
+	return ""
+}
+
 func (x *TestMessage) GetStatus() Status {
 	if x != nil {
 		return x.Status
@@ -472,6 +489,13 @@ func (x *TestMessage) GetPerson() *Person {
 	return nil
 }
 
+func (x *TestMessage) GetArr() []int64 {
+	if x != nil {
+		return x.Arr
+	}
+	return nil
+}
+
 var File_common_messages_proto protoreflect.FileDescriptor
 
 const file_common_messages_proto_rawDesc = "" +
@@ -489,9 +513,11 @@ const file_common_messages_proto_rawDesc = "" +
 	"\n" +
 	"page_count\x18\x04 \x01(\x05R\tpageCount\"%\n" +
 	"\rTokenResponse\x12\x14\n" +
-	"\x05token\x18\x01 \x01(\tR\x05token\"\x1c\n" +
+	"\x05token\x18\x01 \x01(\tR\x05token\";\n" +
 	"\x06Person\x12\x12\n" +
-	"\x04name\x18\x01 \x01(\tR\x04name\"\xfb\x02\n" +
+	"\x04name\x18\x01 \x01(\tR\x04name\x12\x15\n" +
+	"\x03age\x18\x02 \x01(\x03H\x00R\x03age\x88\x01\x01B\x06\n" +
+	"\x04_age\"\xfb\x02\n" +
 	"\fHelloMessage\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\x05R\x02id\x12\x10\n" +
 	"\x03id2\x18\x02 \x01(\x03R\x03id2\x12\x10\n" +
@@ -505,13 +531,15 @@ const file_common_messages_proto_rawDesc = "" +
 	"\x06status\x18\b \x01(\x0e2\x11.common.v1.StatusR\x06status\x12.\n" +
 	"\x04time\x18\t \x01(\v2\x1a.google.protobuf.TimestampR\x04time\x12)\n" +
 	"\x06person\x18\n" +
-	" \x01(\v2\x11.common.v1.PersonR\x06person\"\xa3\x01\n" +
+	" \x01(\v2\x11.common.v1.PersonR\x06person\"\xd7\x01\n" +
 	"\vTestMessage\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\x03R\x02id\x12)\n" +
-	"\x06status\x18\b \x01(\x0e2\x11.common.v1.StatusR\x06status\x12.\n" +
-	"\x04time\x18\t \x01(\v2\x1a.google.protobuf.TimestampR\x04time\x12)\n" +
-	"\x06person\x18\n" +
-	" \x01(\v2\x11.common.v1.PersonR\x06person*[\n" +
+	"\x02id\x18\x01 \x01(\x03R\x02id\x12\x17\n" +
+	"\x04name\x18\x02 \x01(\tH\x00R\x04name\x88\x01\x01\x12)\n" +
+	"\x06status\x18\x03 \x01(\x0e2\x11.common.v1.StatusR\x06status\x12.\n" +
+	"\x04time\x18\x04 \x01(\v2\x1a.google.protobuf.TimestampR\x04time\x12)\n" +
+	"\x06person\x18\x05 \x01(\v2\x11.common.v1.PersonR\x06person\x12\x10\n" +
+	"\x03arr\x18\x06 \x03(\x03R\x03arrB\a\n" +
+	"\x05_name*[\n" +
 	"\x06Status\x12\x16\n" +
 	"\x12STATUS_UNSPECIFIED\x10\x00\x12\x11\n" +
 	"\rSTATUS_ACTIVE\x10\x01\x12\x12\n" +
@@ -567,6 +595,8 @@ func file_common_messages_proto_init() {
 	if File_common_messages_proto != nil {
 		return
 	}
+	file_common_messages_proto_msgTypes[3].OneofWrappers = []any{}
+	file_common_messages_proto_msgTypes[5].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
