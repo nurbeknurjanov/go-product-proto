@@ -56,3 +56,10 @@ message HelloMessage {
   google.protobuf.Timestamp time = 9;
   Person person = 10;
 }
+
+message TestMessage {
+  int64 id = 1;
+  Status status = 8;
+  google.protobuf.Timestamp time = 9;
+  Person person = 10;
+}

@@ -25,27 +25,31 @@ var File_common_common_proto protoreflect.FileDescriptor
 
 const file_common_common_proto_rawDesc = "" +
 	"\n" +
-	"\x13common/common.proto\x12\tcommon.v1\x1a\x1bgoogle/protobuf/empty.proto\x1a\x15common/messages.proto2\xd6\x01\n" +
+	"\x13common/common.proto\x12\tcommon.v1\x1a\x1bgoogle/protobuf/empty.proto\x1a\x15common/messages.proto2\x93\x02\n" +
 	"\rCommonService\x12D\n" +
 	"\x0eGetAccessToken\x12\x16.google.protobuf.Empty\x1a\x18.common.v1.TokenResponse\"\x00\x12=\n" +
 	"\bGetHello\x12\x16.google.protobuf.Empty\x1a\x17.common.v1.HelloMessage\"\x00\x12@\n" +
 	"\n" +
-	"GetTheSame\x12\x17.common.v1.HelloMessage\x1a\x17.common.v1.HelloMessage\"\x00BCZAgithub.com/nurbeknurjanov/go-product-proto/gen/common/v1;commonv1b\x06proto3"
+	"GetTheSame\x12\x17.common.v1.HelloMessage\x1a\x17.common.v1.HelloMessage\"\x00\x12;\n" +
+	"\aGetTest\x12\x16.common.v1.TestMessage\x1a\x16.common.v1.TestMessage\"\x00BCZAgithub.com/nurbeknurjanov/go-product-proto/gen/common/v1;commonv1b\x06proto3"
 
 var file_common_common_proto_goTypes = []any{
 	(*emptypb.Empty)(nil), // 0: google.protobuf.Empty
 	(*HelloMessage)(nil),  // 1: common.v1.HelloMessage
-	(*TokenResponse)(nil), // 2: common.v1.TokenResponse
+	(*TestMessage)(nil),   // 2: common.v1.TestMessage
+	(*TokenResponse)(nil), // 3: common.v1.TokenResponse
 }
 var file_common_common_proto_depIdxs = []int32{
 	0, // 0: common.v1.CommonService.GetAccessToken:input_type -> google.protobuf.Empty
 	0, // 1: common.v1.CommonService.GetHello:input_type -> google.protobuf.Empty
 	1, // 2: common.v1.CommonService.GetTheSame:input_type -> common.v1.HelloMessage
-	2, // 3: common.v1.CommonService.GetAccessToken:output_type -> common.v1.TokenResponse
-	1, // 4: common.v1.CommonService.GetHello:output_type -> common.v1.HelloMessage
-	1, // 5: common.v1.CommonService.GetTheSame:output_type -> common.v1.HelloMessage
-	3, // [3:6] is the sub-list for method output_type
-	0, // [0:3] is the sub-list for method input_type
+	2, // 3: common.v1.CommonService.GetTest:input_type -> common.v1.TestMessage
+	3, // 4: common.v1.CommonService.GetAccessToken:output_type -> common.v1.TokenResponse
+	1, // 5: common.v1.CommonService.GetHello:output_type -> common.v1.HelloMessage
+	1, // 6: common.v1.CommonService.GetTheSame:output_type -> common.v1.HelloMessage
+	2, // 7: common.v1.CommonService.GetTest:output_type -> common.v1.TestMessage
+	4, // [4:8] is the sub-list for method output_type
+	0, // [0:4] is the sub-list for method input_type
 	0, // [0:0] is the sub-list for extension type_name
 	0, // [0:0] is the sub-list for extension extendee
 	0, // [0:0] is the sub-list for field type_name

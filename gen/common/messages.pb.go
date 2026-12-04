@@ -404,6 +404,74 @@ func (x *HelloMessage) GetPerson() *Person {
 	return nil
 }
 
+type TestMessage struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            int64                  `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
+	Status        Status                 `protobuf:"varint,8,opt,name=status,proto3,enum=common.v1.Status" json:"status,omitempty"`
+	Time          *timestamppb.Timestamp `protobuf:"bytes,9,opt,name=time,proto3" json:"time,omitempty"`
+	Person        *Person                `protobuf:"bytes,10,opt,name=person,proto3" json:"person,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *TestMessage) Reset() {
+	*x = TestMessage{}
+	mi := &file_common_messages_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TestMessage) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TestMessage) ProtoMessage() {}
+
+func (x *TestMessage) ProtoReflect() protoreflect.Message {
+	mi := &file_common_messages_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TestMessage.ProtoReflect.Descriptor instead.
+func (*TestMessage) Descriptor() ([]byte, []int) {
+	return file_common_messages_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *TestMessage) GetId() int64 {
+	if x != nil {
+		return x.Id
+	}
+	return 0
+}
+
+func (x *TestMessage) GetStatus() Status {
+	if x != nil {
+		return x.Status
+	}
+	return Status_STATUS_UNSPECIFIED
+}
+
+func (x *TestMessage) GetTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.Time
+	}
+	return nil
+}
+
+func (x *TestMessage) GetPerson() *Person {
+	if x != nil {
+		return x.Person
+	}
+	return nil
+}
+
 var File_common_messages_proto protoreflect.FileDescriptor
 
 const file_common_messages_proto_rawDesc = "" +
@@ -437,6 +505,12 @@ const file_common_messages_proto_rawDesc = "" +
 	"\x06status\x18\b \x01(\x0e2\x11.common.v1.StatusR\x06status\x12.\n" +
 	"\x04time\x18\t \x01(\v2\x1a.google.protobuf.TimestampR\x04time\x12)\n" +
 	"\x06person\x18\n" +
+	" \x01(\v2\x11.common.v1.PersonR\x06person\"\xa3\x01\n" +
+	"\vTestMessage\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\x03R\x02id\x12)\n" +
+	"\x06status\x18\b \x01(\x0e2\x11.common.v1.StatusR\x06status\x12.\n" +
+	"\x04time\x18\t \x01(\v2\x1a.google.protobuf.TimestampR\x04time\x12)\n" +
+	"\x06person\x18\n" +
 	" \x01(\v2\x11.common.v1.PersonR\x06person*[\n" +
 	"\x06Status\x12\x16\n" +
 	"\x12STATUS_UNSPECIFIED\x10\x00\x12\x11\n" +
@@ -457,7 +531,7 @@ func file_common_messages_proto_rawDescGZIP() []byte {
 }
 
 var file_common_messages_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_common_messages_proto_msgTypes = make([]protoimpl.MessageInfo, 5)
+var file_common_messages_proto_msgTypes = make([]protoimpl.MessageInfo, 6)
 var file_common_messages_proto_goTypes = []any{
 	(Status)(0),                   // 0: common.v1.Status
 	(*PaginationRequest)(nil),     // 1: common.v1.PaginationRequest
@@ -465,23 +539,27 @@ var file_common_messages_proto_goTypes = []any{
 	(*TokenResponse)(nil),         // 3: common.v1.TokenResponse
 	(*Person)(nil),                // 4: common.v1.Person
 	(*HelloMessage)(nil),          // 5: common.v1.HelloMessage
-	(*anypb.Any)(nil),             // 6: google.protobuf.Any
-	(*structpb.Value)(nil),        // 7: google.protobuf.Value
-	(*structpb.Struct)(nil),       // 8: google.protobuf.Struct
-	(*timestamppb.Timestamp)(nil), // 9: google.protobuf.Timestamp
+	(*TestMessage)(nil),           // 6: common.v1.TestMessage
+	(*anypb.Any)(nil),             // 7: google.protobuf.Any
+	(*structpb.Value)(nil),        // 8: google.protobuf.Value
+	(*structpb.Struct)(nil),       // 9: google.protobuf.Struct
+	(*timestamppb.Timestamp)(nil), // 10: google.protobuf.Timestamp
 }
 var file_common_messages_proto_depIdxs = []int32{
-	6, // 0: common.v1.HelloMessage.anyProto:type_name -> google.protobuf.Any
-	7, // 1: common.v1.HelloMessage.anyGoValue:type_name -> google.protobuf.Value
-	8, // 2: common.v1.HelloMessage.jsonValue:type_name -> google.protobuf.Struct
-	0, // 3: common.v1.HelloMessage.status:type_name -> common.v1.Status
-	9, // 4: common.v1.HelloMessage.time:type_name -> google.protobuf.Timestamp
-	4, // 5: common.v1.HelloMessage.person:type_name -> common.v1.Person
-	6, // [6:6] is the sub-list for method output_type
-	6, // [6:6] is the sub-list for method input_type
-	6, // [6:6] is the sub-list for extension type_name
-	6, // [6:6] is the sub-list for extension extendee
-	0, // [0:6] is the sub-list for field type_name
+	7,  // 0: common.v1.HelloMessage.anyProto:type_name -> google.protobuf.Any
+	8,  // 1: common.v1.HelloMessage.anyGoValue:type_name -> google.protobuf.Value
+	9,  // 2: common.v1.HelloMessage.jsonValue:type_name -> google.protobuf.Struct
+	0,  // 3: common.v1.HelloMessage.status:type_name -> common.v1.Status
+	10, // 4: common.v1.HelloMessage.time:type_name -> google.protobuf.Timestamp
+	4,  // 5: common.v1.HelloMessage.person:type_name -> common.v1.Person
+	0,  // 6: common.v1.TestMessage.status:type_name -> common.v1.Status
+	10, // 7: common.v1.TestMessage.time:type_name -> google.protobuf.Timestamp
+	4,  // 8: common.v1.TestMessage.person:type_name -> common.v1.Person
+	9,  // [9:9] is the sub-list for method output_type
+	9,  // [9:9] is the sub-list for method input_type
+	9,  // [9:9] is the sub-list for extension type_name
+	9,  // [9:9] is the sub-list for extension extendee
+	0,  // [0:9] is the sub-list for field type_name
 }
 
 func init() { file_common_messages_proto_init() }
@@ -495,7 +573,7 @@ func file_common_messages_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_common_messages_proto_rawDesc), len(file_common_messages_proto_rawDesc)),
 			NumEnums:      1,
-			NumMessages:   5,
+			NumMessages:   6,
 			NumExtensions: 0,
 			NumServices:   0,
 		},
