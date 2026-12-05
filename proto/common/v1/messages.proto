@@ -22,7 +22,8 @@ message PaginationResponse{
   int32 page_count = 4;
 }
 
-message TokenResponse {
+message GetAccessTokenRequest {}
+message GetAccessTokenResponse {
   string token = 1;
 }
 
@@ -46,13 +47,13 @@ message HelloMessage {
   optional string name = 5;
 
   // любое другое proto-сообщение
-  google.protobuf.Any anyProto = 6;
+  google.protobuf.Any any_proto_value = 6;
 
   // произвольное JSON-подобное значение: число, строка, bool, null, список, объект
-  google.protobuf.Value anyGoValue = 7;
+  google.protobuf.Value any_go_value = 7;
 
   // произвольный JSON-объект (map[string]any)
-  google.protobuf.Struct jsonValue = 8;
+  google.protobuf.Struct json_value = 8;
 
   Status status = 9;
   google.protobuf.Timestamp time = 10;

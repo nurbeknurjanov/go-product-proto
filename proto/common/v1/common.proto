@@ -12,7 +12,7 @@ import "common/v1/messages.proto";
 import "google/api/annotations.proto";
 
 service CommonService {
-  rpc GetAccessToken     (google.protobuf.Empty) returns  (TokenResponse) {};
+  rpc GetAccessToken     (GetAccessTokenRequest) returns  (GetAccessTokenResponse) {};
   rpc GetHello     (google.protobuf.Empty) returns  (HelloMessage) {};
   rpc GetTheSame     (HelloMessage) returns  (HelloMessage) {
     option (google.api.http) = {
