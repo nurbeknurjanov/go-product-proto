@@ -43,19 +43,21 @@ message HelloMessage {
   int64 id2 = 2;
   double id3 = 3;
   float id4 = 4;
+  optional string name = 5;
 
   // любое другое proto-сообщение
-  google.protobuf.Any anyProto = 5;
+  google.protobuf.Any anyProto = 6;
 
   // произвольное JSON-подобное значение: число, строка, bool, null, список, объект
-  google.protobuf.Value anyGoValue = 6;
+  google.protobuf.Value anyGoValue = 7;
 
   // произвольный JSON-объект (map[string]any)
-  google.protobuf.Struct jsonValue = 7;
+  google.protobuf.Struct jsonValue = 8;
 
-  Status status = 8;
-  google.protobuf.Timestamp time = 9;
-  Person person = 10;
+  Status status = 9;
+  google.protobuf.Timestamp time = 10;
+  optional Person person = 11;
+  repeated int64 arr = 12;
 }
 
 message TestMessage {
