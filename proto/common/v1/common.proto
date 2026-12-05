@@ -8,7 +8,7 @@ package common.v1;
 option go_package = "github.com/nurbeknurjanov/go-product-proto/gen/common/v1;commonv1";
 
 import "google/protobuf/empty.proto";
-import "common/messages.proto";
+import "common/v1/messages.proto";
 import "google/api/annotations.proto";
 
 service CommonService {

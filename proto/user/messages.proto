@@ -3,7 +3,7 @@ syntax = "proto3";
 
 package user;
 
-import "common/messages.proto";
+import "common/v1/messages.proto";
 
 option go_package = "github.com/nurbeknurjanov/go-product-proto/gen/user;user";
 
