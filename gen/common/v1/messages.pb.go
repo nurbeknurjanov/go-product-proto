@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        (unknown)
-// source: common/messages.proto
+// source: common/v1/messages.proto
 
 package commonv1
 
@@ -61,11 +61,11 @@ func (x Status) String() string {
 }
 
 func (Status) Descriptor() protoreflect.EnumDescriptor {
-	return file_common_messages_proto_enumTypes[0].Descriptor()
+	return file_common_v1_messages_proto_enumTypes[0].Descriptor()
 }
 
 func (Status) Type() protoreflect.EnumType {
-	return &file_common_messages_proto_enumTypes[0]
+	return &file_common_v1_messages_proto_enumTypes[0]
 }
 
 func (x Status) Number() protoreflect.EnumNumber {
@@ -74,7 +74,7 @@ func (x Status) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use Status.Descriptor instead.
 func (Status) EnumDescriptor() ([]byte, []int) {
-	return file_common_messages_proto_rawDescGZIP(), []int{0}
+	return file_common_v1_messages_proto_rawDescGZIP(), []int{0}
 }
 
 type PaginationRequest struct {
@@ -87,7 +87,7 @@ type PaginationRequest struct {
 
 func (x *PaginationRequest) Reset() {
 	*x = PaginationRequest{}
-	mi := &file_common_messages_proto_msgTypes[0]
+	mi := &file_common_v1_messages_proto_msgTypes[0]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -99,7 +99,7 @@ func (x *PaginationRequest) String() string {
 func (*PaginationRequest) ProtoMessage() {}
 
 func (x *PaginationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_common_messages_proto_msgTypes[0]
+	mi := &file_common_v1_messages_proto_msgTypes[0]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -112,7 +112,7 @@ func (x *PaginationRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PaginationRequest.ProtoReflect.Descriptor instead.
 func (*PaginationRequest) Descriptor() ([]byte, []int) {
-	return file_common_messages_proto_rawDescGZIP(), []int{0}
+	return file_common_v1_messages_proto_rawDescGZIP(), []int{0}
 }
 
 func (x *PaginationRequest) GetPageNumber() int32 {
@@ -141,7 +141,7 @@ type PaginationResponse struct {
 
 func (x *PaginationResponse) Reset() {
 	*x = PaginationResponse{}
-	mi := &file_common_messages_proto_msgTypes[1]
+	mi := &file_common_v1_messages_proto_msgTypes[1]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -153,7 +153,7 @@ func (x *PaginationResponse) String() string {
 func (*PaginationResponse) ProtoMessage() {}
 
 func (x *PaginationResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_common_messages_proto_msgTypes[1]
+	mi := &file_common_v1_messages_proto_msgTypes[1]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -166,7 +166,7 @@ func (x *PaginationResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PaginationResponse.ProtoReflect.Descriptor instead.
 func (*PaginationResponse) Descriptor() ([]byte, []int) {
-	return file_common_messages_proto_rawDescGZIP(), []int{1}
+	return file_common_v1_messages_proto_rawDescGZIP(), []int{1}
 }
 
 func (x *PaginationResponse) GetTotal() int32 {
@@ -197,28 +197,27 @@ func (x *PaginationResponse) GetPageCount() int32 {
 	return 0
 }
 
-type TokenResponse struct {
+type GetAccessTokenRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Token         string                 `protobuf:"bytes,1,opt,name=token,proto3" json:"token,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *TokenResponse) Reset() {
-	*x = TokenResponse{}
-	mi := &file_common_messages_proto_msgTypes[2]
+func (x *GetAccessTokenRequest) Reset() {
+	*x = GetAccessTokenRequest{}
+	mi := &file_common_v1_messages_proto_msgTypes[2]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *TokenResponse) String() string {
+func (x *GetAccessTokenRequest) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*TokenResponse) ProtoMessage() {}
+func (*GetAccessTokenRequest) ProtoMessage() {}
 
-func (x *TokenResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_common_messages_proto_msgTypes[2]
+func (x *GetAccessTokenRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_common_v1_messages_proto_msgTypes[2]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -229,12 +228,49 @@ func (x *TokenResponse) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use TokenResponse.ProtoReflect.Descriptor instead.
-func (*TokenResponse) Descriptor() ([]byte, []int) {
-	return file_common_messages_proto_rawDescGZIP(), []int{2}
+// Deprecated: Use GetAccessTokenRequest.ProtoReflect.Descriptor instead.
+func (*GetAccessTokenRequest) Descriptor() ([]byte, []int) {
+	return file_common_v1_messages_proto_rawDescGZIP(), []int{2}
 }
 
-func (x *TokenResponse) GetToken() string {
+type GetAccessTokenResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Token         string                 `protobuf:"bytes,1,opt,name=token,proto3" json:"token,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetAccessTokenResponse) Reset() {
+	*x = GetAccessTokenResponse{}
+	mi := &file_common_v1_messages_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetAccessTokenResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetAccessTokenResponse) ProtoMessage() {}
+
+func (x *GetAccessTokenResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_common_v1_messages_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetAccessTokenResponse.ProtoReflect.Descriptor instead.
+func (*GetAccessTokenResponse) Descriptor() ([]byte, []int) {
+	return file_common_v1_messages_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *GetAccessTokenResponse) GetToken() string {
 	if x != nil {
 		return x.Token
 	}
@@ -251,7 +287,7 @@ type Person struct {
 
 func (x *Person) Reset() {
 	*x = Person{}
-	mi := &file_common_messages_proto_msgTypes[3]
+	mi := &file_common_v1_messages_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -263,7 +299,7 @@ func (x *Person) String() string {
 func (*Person) ProtoMessage() {}
 
 func (x *Person) ProtoReflect() protoreflect.Message {
-	mi := &file_common_messages_proto_msgTypes[3]
+	mi := &file_common_v1_messages_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -276,7 +312,7 @@ func (x *Person) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Person.ProtoReflect.Descriptor instead.
 func (*Person) Descriptor() ([]byte, []int) {
-	return file_common_messages_proto_rawDescGZIP(), []int{3}
+	return file_common_v1_messages_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *Person) GetName() string {
@@ -301,11 +337,11 @@ type HelloMessage struct {
 	Id4   float32                `protobuf:"fixed32,4,opt,name=id4,proto3" json:"id4,omitempty"`
 	Name  *string                `protobuf:"bytes,5,opt,name=name,proto3,oneof" json:"name,omitempty"`
 	// любое другое proto-сообщение
-	AnyProto *anypb.Any `protobuf:"bytes,6,opt,name=anyProto,proto3" json:"anyProto,omitempty"`
+	AnyProtoValue *anypb.Any `protobuf:"bytes,6,opt,name=any_proto_value,json=anyProtoValue,proto3" json:"any_proto_value,omitempty"`
 	// произвольное JSON-подобное значение: число, строка, bool, null, список, объект
-	AnyGoValue *structpb.Value `protobuf:"bytes,7,opt,name=anyGoValue,proto3" json:"anyGoValue,omitempty"`
+	AnyGoValue *structpb.Value `protobuf:"bytes,7,opt,name=any_go_value,json=anyGoValue,proto3" json:"any_go_value,omitempty"`
 	// произвольный JSON-объект (map[string]any)
-	JsonValue     *structpb.Struct       `protobuf:"bytes,8,opt,name=jsonValue,proto3" json:"jsonValue,omitempty"`
+	JsonValue     *structpb.Struct       `protobuf:"bytes,8,opt,name=json_value,json=jsonValue,proto3" json:"json_value,omitempty"`
 	Status        Status                 `protobuf:"varint,9,opt,name=status,proto3,enum=common.v1.Status" json:"status,omitempty"`
 	Time          *timestamppb.Timestamp `protobuf:"bytes,10,opt,name=time,proto3" json:"time,omitempty"`
 	Person        *Person                `protobuf:"bytes,11,opt,name=person,proto3,oneof" json:"person,omitempty"`
@@ -316,7 +352,7 @@ type HelloMessage struct {
 
 func (x *HelloMessage) Reset() {
 	*x = HelloMessage{}
-	mi := &file_common_messages_proto_msgTypes[4]
+	mi := &file_common_v1_messages_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -328,7 +364,7 @@ func (x *HelloMessage) String() string {
 func (*HelloMessage) ProtoMessage() {}
 
 func (x *HelloMessage) ProtoReflect() protoreflect.Message {
-	mi := &file_common_messages_proto_msgTypes[4]
+	mi := &file_common_v1_messages_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -341,7 +377,7 @@ func (x *HelloMessage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use HelloMessage.ProtoReflect.Descriptor instead.
 func (*HelloMessage) Descriptor() ([]byte, []int) {
-	return file_common_messages_proto_rawDescGZIP(), []int{4}
+	return file_common_v1_messages_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *HelloMessage) GetId() int32 {
@@ -379,9 +415,9 @@ func (x *HelloMessage) GetName() string {
 	return ""
 }
 
-func (x *HelloMessage) GetAnyProto() *anypb.Any {
+func (x *HelloMessage) GetAnyProtoValue() *anypb.Any {
 	if x != nil {
-		return x.AnyProto
+		return x.AnyProtoValue
 	}
 	return nil
 }
@@ -442,7 +478,7 @@ type TestMessage struct {
 
 func (x *TestMessage) Reset() {
 	*x = TestMessage{}
-	mi := &file_common_messages_proto_msgTypes[5]
+	mi := &file_common_v1_messages_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -454,7 +490,7 @@ func (x *TestMessage) String() string {
 func (*TestMessage) ProtoMessage() {}
 
 func (x *TestMessage) ProtoReflect() protoreflect.Message {
-	mi := &file_common_messages_proto_msgTypes[5]
+	mi := &file_common_v1_messages_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -467,7 +503,7 @@ func (x *TestMessage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TestMessage.ProtoReflect.Descriptor instead.
 func (*TestMessage) Descriptor() ([]byte, []int) {
-	return file_common_messages_proto_rawDescGZIP(), []int{5}
+	return file_common_v1_messages_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *TestMessage) GetId() int64 {
@@ -512,11 +548,11 @@ func (x *TestMessage) GetArr() []int64 {
 	return nil
 }
 
-var File_common_messages_proto protoreflect.FileDescriptor
+var File_common_v1_messages_proto protoreflect.FileDescriptor
 
-const file_common_messages_proto_rawDesc = "" +
+const file_common_v1_messages_proto_rawDesc = "" +
 	"\n" +
-	"\x15common/messages.proto\x12\tcommon.v1\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x19google/protobuf/any.proto\x1a\x1cgoogle/protobuf/struct.proto\x1a\x1egoogle/protobuf/wrappers.proto\"Q\n" +
+	"\x18common/v1/messages.proto\x12\tcommon.v1\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x19google/protobuf/any.proto\x1a\x1cgoogle/protobuf/struct.proto\x1a\x1egoogle/protobuf/wrappers.proto\"Q\n" +
 	"\x11PaginationRequest\x12\x1f\n" +
 	"\vpage_number\x18\x01 \x01(\x05R\n" +
 	"pageNumber\x12\x1b\n" +
@@ -527,24 +563,25 @@ const file_common_messages_proto_rawDesc = "" +
 	"\vpage_number\x18\x03 \x01(\x05R\n" +
 	"pageNumber\x12\x1d\n" +
 	"\n" +
-	"page_count\x18\x04 \x01(\x05R\tpageCount\"%\n" +
-	"\rTokenResponse\x12\x14\n" +
+	"page_count\x18\x04 \x01(\x05R\tpageCount\"\x17\n" +
+	"\x15GetAccessTokenRequest\".\n" +
+	"\x16GetAccessTokenResponse\x12\x14\n" +
 	"\x05token\x18\x01 \x01(\tR\x05token\";\n" +
 	"\x06Person\x12\x12\n" +
 	"\x04name\x18\x01 \x01(\tR\x04name\x12\x15\n" +
 	"\x03age\x18\x02 \x01(\x03H\x00R\x03age\x88\x01\x01B\x06\n" +
-	"\x04_age\"\xbf\x03\n" +
+	"\x04_age\"\xce\x03\n" +
 	"\fHelloMessage\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\x05R\x02id\x12\x10\n" +
 	"\x03id2\x18\x02 \x01(\x03R\x03id2\x12\x10\n" +
 	"\x03id3\x18\x03 \x01(\x01R\x03id3\x12\x10\n" +
 	"\x03id4\x18\x04 \x01(\x02R\x03id4\x12\x17\n" +
-	"\x04name\x18\x05 \x01(\tH\x00R\x04name\x88\x01\x01\x120\n" +
-	"\banyProto\x18\x06 \x01(\v2\x14.google.protobuf.AnyR\banyProto\x126\n" +
+	"\x04name\x18\x05 \x01(\tH\x00R\x04name\x88\x01\x01\x12<\n" +
+	"\x0fany_proto_value\x18\x06 \x01(\v2\x14.google.protobuf.AnyR\ranyProtoValue\x128\n" +
+	"\fany_go_value\x18\a \x01(\v2\x16.google.protobuf.ValueR\n" +
+	"anyGoValue\x126\n" +
 	"\n" +
-	"anyGoValue\x18\a \x01(\v2\x16.google.protobuf.ValueR\n" +
-	"anyGoValue\x125\n" +
-	"\tjsonValue\x18\b \x01(\v2\x17.google.protobuf.StructR\tjsonValue\x12)\n" +
+	"json_value\x18\b \x01(\v2\x17.google.protobuf.StructR\tjsonValue\x12)\n" +
 	"\x06status\x18\t \x01(\x0e2\x11.common.v1.StatusR\x06status\x12.\n" +
 	"\x04time\x18\n" +
 	" \x01(\v2\x1a.google.protobuf.TimestampR\x04time\x12.\n" +
@@ -567,42 +604,43 @@ const file_common_messages_proto_rawDesc = "" +
 	"\x0eSTATUS_DELETED\x10\x03BCZAgithub.com/nurbeknurjanov/go-product-proto/gen/common/v1;commonv1b\x06proto3"
 
 var (
-	file_common_messages_proto_rawDescOnce sync.Once
-	file_common_messages_proto_rawDescData []byte
+	file_common_v1_messages_proto_rawDescOnce sync.Once
+	file_common_v1_messages_proto_rawDescData []byte
 )
 
-func file_common_messages_proto_rawDescGZIP() []byte {
-	file_common_messages_proto_rawDescOnce.Do(func() {
-		file_common_messages_proto_rawDescData = protoimpl.X.CompressGZIP(unsafe.Slice(unsafe.StringData(file_common_messages_proto_rawDesc), len(file_common_messages_proto_rawDesc)))
+func file_common_v1_messages_proto_rawDescGZIP() []byte {
+	file_common_v1_messages_proto_rawDescOnce.Do(func() {
+		file_common_v1_messages_proto_rawDescData = protoimpl.X.CompressGZIP(unsafe.Slice(unsafe.StringData(file_common_v1_messages_proto_rawDesc), len(file_common_v1_messages_proto_rawDesc)))
 	})
-	return file_common_messages_proto_rawDescData
+	return file_common_v1_messages_proto_rawDescData
 }
 
-var file_common_messages_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_common_messages_proto_msgTypes = make([]protoimpl.MessageInfo, 6)
-var file_common_messages_proto_goTypes = []any{
-	(Status)(0),                   // 0: common.v1.Status
-	(*PaginationRequest)(nil),     // 1: common.v1.PaginationRequest
-	(*PaginationResponse)(nil),    // 2: common.v1.PaginationResponse
-	(*TokenResponse)(nil),         // 3: common.v1.TokenResponse
-	(*Person)(nil),                // 4: common.v1.Person
-	(*HelloMessage)(nil),          // 5: common.v1.HelloMessage
-	(*TestMessage)(nil),           // 6: common.v1.TestMessage
-	(*anypb.Any)(nil),             // 7: google.protobuf.Any
-	(*structpb.Value)(nil),        // 8: google.protobuf.Value
-	(*structpb.Struct)(nil),       // 9: google.protobuf.Struct
-	(*timestamppb.Timestamp)(nil), // 10: google.protobuf.Timestamp
+var file_common_v1_messages_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
+var file_common_v1_messages_proto_msgTypes = make([]protoimpl.MessageInfo, 7)
+var file_common_v1_messages_proto_goTypes = []any{
+	(Status)(0),                    // 0: common.v1.Status
+	(*PaginationRequest)(nil),      // 1: common.v1.PaginationRequest
+	(*PaginationResponse)(nil),     // 2: common.v1.PaginationResponse
+	(*GetAccessTokenRequest)(nil),  // 3: common.v1.GetAccessTokenRequest
+	(*GetAccessTokenResponse)(nil), // 4: common.v1.GetAccessTokenResponse
+	(*Person)(nil),                 // 5: common.v1.Person
+	(*HelloMessage)(nil),           // 6: common.v1.HelloMessage
+	(*TestMessage)(nil),            // 7: common.v1.TestMessage
+	(*anypb.Any)(nil),              // 8: google.protobuf.Any
+	(*structpb.Value)(nil),         // 9: google.protobuf.Value
+	(*structpb.Struct)(nil),        // 10: google.protobuf.Struct
+	(*timestamppb.Timestamp)(nil),  // 11: google.protobuf.Timestamp
 }
-var file_common_messages_proto_depIdxs = []int32{
-	7,  // 0: common.v1.HelloMessage.anyProto:type_name -> google.protobuf.Any
-	8,  // 1: common.v1.HelloMessage.anyGoValue:type_name -> google.protobuf.Value
-	9,  // 2: common.v1.HelloMessage.jsonValue:type_name -> google.protobuf.Struct
+var file_common_v1_messages_proto_depIdxs = []int32{
+	8,  // 0: common.v1.HelloMessage.any_proto_value:type_name -> google.protobuf.Any
+	9,  // 1: common.v1.HelloMessage.any_go_value:type_name -> google.protobuf.Value
+	10, // 2: common.v1.HelloMessage.json_value:type_name -> google.protobuf.Struct
 	0,  // 3: common.v1.HelloMessage.status:type_name -> common.v1.Status
-	10, // 4: common.v1.HelloMessage.time:type_name -> google.protobuf.Timestamp
-	4,  // 5: common.v1.HelloMessage.person:type_name -> common.v1.Person
+	11, // 4: common.v1.HelloMessage.time:type_name -> google.protobuf.Timestamp
+	5,  // 5: common.v1.HelloMessage.person:type_name -> common.v1.Person
 	0,  // 6: common.v1.TestMessage.status:type_name -> common.v1.Status
-	10, // 7: common.v1.TestMessage.time:type_name -> google.protobuf.Timestamp
-	4,  // 8: common.v1.TestMessage.person:type_name -> common.v1.Person
+	11, // 7: common.v1.TestMessage.time:type_name -> google.protobuf.Timestamp
+	5,  // 8: common.v1.TestMessage.person:type_name -> common.v1.Person
 	9,  // [9:9] is the sub-list for method output_type
 	9,  // [9:9] is the sub-list for method input_type
 	9,  // [9:9] is the sub-list for extension type_name
@@ -610,30 +648,30 @@ var file_common_messages_proto_depIdxs = []int32{
 	0,  // [0:9] is the sub-list for field type_name
 }
 
-func init() { file_common_messages_proto_init() }
-func file_common_messages_proto_init() {
-	if File_common_messages_proto != nil {
+func init() { file_common_v1_messages_proto_init() }
+func file_common_v1_messages_proto_init() {
+	if File_common_v1_messages_proto != nil {
 		return
 	}
-	file_common_messages_proto_msgTypes[3].OneofWrappers = []any{}
-	file_common_messages_proto_msgTypes[4].OneofWrappers = []any{}
-	file_common_messages_proto_msgTypes[5].OneofWrappers = []any{}
+	file_common_v1_messages_proto_msgTypes[4].OneofWrappers = []any{}
+	file_common_v1_messages_proto_msgTypes[5].OneofWrappers = []any{}
+	file_common_v1_messages_proto_msgTypes[6].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
-			RawDescriptor: unsafe.Slice(unsafe.StringData(file_common_messages_proto_rawDesc), len(file_common_messages_proto_rawDesc)),
+			RawDescriptor: unsafe.Slice(unsafe.StringData(file_common_v1_messages_proto_rawDesc), len(file_common_v1_messages_proto_rawDesc)),
 			NumEnums:      1,
-			NumMessages:   6,
+			NumMessages:   7,
 			NumExtensions: 0,
 			NumServices:   0,
 		},
-		GoTypes:           file_common_messages_proto_goTypes,
-		DependencyIndexes: file_common_messages_proto_depIdxs,
-		EnumInfos:         file_common_messages_proto_enumTypes,
-		MessageInfos:      file_common_messages_proto_msgTypes,
+		GoTypes:           file_common_v1_messages_proto_goTypes,
+		DependencyIndexes: file_common_v1_messages_proto_depIdxs,
+		EnumInfos:         file_common_v1_messages_proto_enumTypes,
+		MessageInfos:      file_common_v1_messages_proto_msgTypes,
 	}.Build()
-	File_common_messages_proto = out.File
-	file_common_messages_proto_goTypes = nil
-	file_common_messages_proto_depIdxs = nil
+	File_common_v1_messages_proto = out.File
+	file_common_v1_messages_proto_goTypes = nil
+	file_common_v1_messages_proto_depIdxs = nil
 }

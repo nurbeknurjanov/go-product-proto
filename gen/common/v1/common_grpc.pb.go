@@ -2,7 +2,7 @@
 // versions:
 // - protoc-gen-go-grpc v1.6.2
 // - protoc             (unknown)
-// source: common/common.proto
+// source: common/v1/common.proto
 
 package commonv1
 
@@ -30,7 +30,7 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type CommonServiceClient interface {
-	GetAccessToken(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*TokenResponse, error)
+	GetAccessToken(ctx context.Context, in *GetAccessTokenRequest, opts ...grpc.CallOption) (*GetAccessTokenResponse, error)
 	GetHello(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*HelloMessage, error)
 	GetTheSame(ctx context.Context, in *HelloMessage, opts ...grpc.CallOption) (*HelloMessage, error)
 	GetTest(ctx context.Context, in *TestMessage, opts ...grpc.CallOption) (*TestMessage, error)
@@ -44,9 +44,9 @@ func NewCommonServiceClient(cc grpc.ClientConnInterface) CommonServiceClient {
 	return &commonServiceClient{cc}
 }
 
-func (c *commonServiceClient) GetAccessToken(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*TokenResponse, error) {
+func (c *commonServiceClient) GetAccessToken(ctx context.Context, in *GetAccessTokenRequest, opts ...grpc.CallOption) (*GetAccessTokenResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(TokenResponse)
+	out := new(GetAccessTokenResponse)
 	err := c.cc.Invoke(ctx, CommonService_GetAccessToken_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
@@ -88,7 +88,7 @@ func (c *commonServiceClient) GetTest(ctx context.Context, in *TestMessage, opts
 // All implementations must embed UnimplementedCommonServiceServer
 // for forward compatibility.
 type CommonServiceServer interface {
-	GetAccessToken(context.Context, *emptypb.Empty) (*TokenResponse, error)
+	GetAccessToken(context.Context, *GetAccessTokenRequest) (*GetAccessTokenResponse, error)
 	GetHello(context.Context, *emptypb.Empty) (*HelloMessage, error)
 	GetTheSame(context.Context, *HelloMessage) (*HelloMessage, error)
 	GetTest(context.Context, *TestMessage) (*TestMessage, error)
@@ -102,7 +102,7 @@ type CommonServiceServer interface {
 // pointer dereference when methods are called.
 type UnimplementedCommonServiceServer struct{}
 
-func (UnimplementedCommonServiceServer) GetAccessToken(context.Context, *emptypb.Empty) (*TokenResponse, error) {
+func (UnimplementedCommonServiceServer) GetAccessToken(context.Context, *GetAccessTokenRequest) (*GetAccessTokenResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetAccessToken not implemented")
 }
 func (UnimplementedCommonServiceServer) GetHello(context.Context, *emptypb.Empty) (*HelloMessage, error) {
@@ -136,7 +136,7 @@ func RegisterCommonServiceServer(s grpc.ServiceRegistrar, srv CommonServiceServe
 }
 
 func _CommonService_GetAccessToken_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(emptypb.Empty)
+	in := new(GetAccessTokenRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
@@ -148,7 +148,7 @@ func _CommonService_GetAccessToken_Handler(srv interface{}, ctx context.Context,
 		FullMethod: CommonService_GetAccessToken_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(CommonServiceServer).GetAccessToken(ctx, req.(*emptypb.Empty))
+		return srv.(CommonServiceServer).GetAccessToken(ctx, req.(*GetAccessTokenRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -232,5 +232,5 @@ var CommonService_ServiceDesc = grpc.ServiceDesc{
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
-	Metadata: "common/common.proto",
+	Metadata: "common/v1/common.proto",
 }

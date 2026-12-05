@@ -351,7 +351,7 @@ var File_user_messages_proto protoreflect.FileDescriptor
 
 const file_user_messages_proto_rawDesc = "" +
 	"\n" +
-	"\x13user/messages.proto\x12\x04user\x1a\x15common/messages.proto\"\x1d\n" +
+	"\x13user/messages.proto\x12\x04user\x1a\x18common/v1/messages.proto\"\x1d\n" +
 	"\vUserRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\x05R\x02id\"\x98\x01\n" +
 	"\x04User\x12\x0e\n" +
