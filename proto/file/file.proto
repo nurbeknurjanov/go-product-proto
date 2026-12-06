@@ -16,10 +16,11 @@ service FileService {
   rpc GetFile(GetFileRequest) returns (GetFileResponse);
 }
 
+//base64 -w0 photo.jpg > photo.b64
 message UploadFileRequest {
   string name = 1;
   string content_type = 2;
-  bytes data = 3;        // весь файл целиком
+  bytes data = 3;        // весь файл целиком в base64
 }
 
 message UploadFileResponse {
@@ -32,5 +33,5 @@ message GetFileRequest {
 }
 message GetFileResponse {
   string name = 1;
-  bytes data = 2;
+  bytes data = 2; //в base64
 }
