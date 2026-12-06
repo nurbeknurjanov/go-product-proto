@@ -16,9 +16,9 @@
     "application/json"
   ],
   "paths": {
-    "/v1/hello/{id}": {
+    "/v1/same-hello/{id}": {
       "get": {
-        "operationId": "CommonService_GetTheSame",
+        "operationId": "CommonService_GetTheSameHello",
         "responses": {
           "200": {
             "description": "A successful response.",

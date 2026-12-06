@@ -26,12 +26,11 @@ var File_common_v1_common_proto protoreflect.FileDescriptor
 
 const file_common_v1_common_proto_rawDesc = "" +
 	"\n" +
-	"\x16common/v1/common.proto\x12\tcommon.v1\x1a\x1bgoogle/protobuf/empty.proto\x1a\x18common/v1/messages.proto\x1a\x1cgoogle/api/annotations.proto2\xd2\x02\n" +
+	"\x16common/v1/common.proto\x12\tcommon.v1\x1a\x1bgoogle/protobuf/empty.proto\x1a\x18common/v1/messages.proto\x1a\x1cgoogle/api/annotations.proto2\xdc\x02\n" +
 	"\rCommonService\x12W\n" +
 	"\x0eGetAccessToken\x12 .common.v1.GetAccessTokenRequest\x1a!.common.v1.GetAccessTokenResponse\"\x00\x12=\n" +
-	"\bGetHello\x12\x16.google.protobuf.Empty\x1a\x17.common.v1.HelloMessage\"\x00\x12V\n" +
-	"\n" +
-	"GetTheSame\x12\x17.common.v1.HelloMessage\x1a\x17.common.v1.HelloMessage\"\x16\x82\xd3\xe4\x93\x02\x10\x12\x0e/v1/hello/{id}\x12Q\n" +
+	"\bGetHello\x12\x16.google.protobuf.Empty\x1a\x17.common.v1.HelloMessage\"\x00\x12`\n" +
+	"\x0fGetTheSameHello\x12\x17.common.v1.HelloMessage\x1a\x17.common.v1.HelloMessage\"\x1b\x82\xd3\xe4\x93\x02\x15\x12\x13/v1/same-hello/{id}\x12Q\n" +
 	"\aGetTest\x12\x16.common.v1.TestMessage\x1a\x16.common.v1.TestMessage\"\x16\x82\xd3\xe4\x93\x02\x10\x12\x0e/v1/tests/{id}BCZAgithub.com/nurbeknurjanov/go-product-proto/gen/common/v1;commonv1b\x06proto3"
 
 var file_common_v1_common_proto_goTypes = []any{
@@ -44,11 +43,11 @@ var file_common_v1_common_proto_goTypes = []any{
 var file_common_v1_common_proto_depIdxs = []int32{
 	0, // 0: common.v1.CommonService.GetAccessToken:input_type -> common.v1.GetAccessTokenRequest
 	1, // 1: common.v1.CommonService.GetHello:input_type -> google.protobuf.Empty
-	2, // 2: common.v1.CommonService.GetTheSame:input_type -> common.v1.HelloMessage
+	2, // 2: common.v1.CommonService.GetTheSameHello:input_type -> common.v1.HelloMessage
 	3, // 3: common.v1.CommonService.GetTest:input_type -> common.v1.TestMessage
 	4, // 4: common.v1.CommonService.GetAccessToken:output_type -> common.v1.GetAccessTokenResponse
 	2, // 5: common.v1.CommonService.GetHello:output_type -> common.v1.HelloMessage
-	2, // 6: common.v1.CommonService.GetTheSame:output_type -> common.v1.HelloMessage
+	2, // 6: common.v1.CommonService.GetTheSameHello:output_type -> common.v1.HelloMessage
 	3, // 7: common.v1.CommonService.GetTest:output_type -> common.v1.TestMessage
 	4, // [4:8] is the sub-list for method output_type
 	0, // [0:4] is the sub-list for method input_type

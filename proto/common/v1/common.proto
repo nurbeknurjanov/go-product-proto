@@ -14,9 +14,9 @@ import "google/api/annotations.proto";
 service CommonService {
   rpc GetAccessToken     (GetAccessTokenRequest) returns  (GetAccessTokenResponse) {};
   rpc GetHello     (google.protobuf.Empty) returns  (HelloMessage) {};
-  rpc GetTheSame     (HelloMessage) returns  (HelloMessage) {
+  rpc GetTheSameHello     (HelloMessage) returns  (HelloMessage) {
     option (google.api.http) = {
-      get: "/v1/hello/{id}"
+      get: "/v1/same-hello/{id}"
     };
   };
   rpc GetTest     (TestMessage) returns  (TestMessage) {

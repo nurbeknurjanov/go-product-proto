@@ -20,10 +20,10 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	CommonService_GetAccessToken_FullMethodName = "/common.v1.CommonService/GetAccessToken"
-	CommonService_GetHello_FullMethodName       = "/common.v1.CommonService/GetHello"
-	CommonService_GetTheSame_FullMethodName     = "/common.v1.CommonService/GetTheSame"
-	CommonService_GetTest_FullMethodName        = "/common.v1.CommonService/GetTest"
+	CommonService_GetAccessToken_FullMethodName  = "/common.v1.CommonService/GetAccessToken"
+	CommonService_GetHello_FullMethodName        = "/common.v1.CommonService/GetHello"
+	CommonService_GetTheSameHello_FullMethodName = "/common.v1.CommonService/GetTheSameHello"
+	CommonService_GetTest_FullMethodName         = "/common.v1.CommonService/GetTest"
 )
 
 // CommonServiceClient is the client API for CommonService service.
@@ -32,7 +32,7 @@ const (
 type CommonServiceClient interface {
 	GetAccessToken(ctx context.Context, in *GetAccessTokenRequest, opts ...grpc.CallOption) (*GetAccessTokenResponse, error)
 	GetHello(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*HelloMessage, error)
-	GetTheSame(ctx context.Context, in *HelloMessage, opts ...grpc.CallOption) (*HelloMessage, error)
+	GetTheSameHello(ctx context.Context, in *HelloMessage, opts ...grpc.CallOption) (*HelloMessage, error)
 	GetTest(ctx context.Context, in *TestMessage, opts ...grpc.CallOption) (*TestMessage, error)
 }
 
@@ -64,10 +64,10 @@ func (c *commonServiceClient) GetHello(ctx context.Context, in *emptypb.Empty, o
 	return out, nil
 }
 
-func (c *commonServiceClient) GetTheSame(ctx context.Context, in *HelloMessage, opts ...grpc.CallOption) (*HelloMessage, error) {
+func (c *commonServiceClient) GetTheSameHello(ctx context.Context, in *HelloMessage, opts ...grpc.CallOption) (*HelloMessage, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(HelloMessage)
-	err := c.cc.Invoke(ctx, CommonService_GetTheSame_FullMethodName, in, out, cOpts...)
+	err := c.cc.Invoke(ctx, CommonService_GetTheSameHello_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -90,7 +90,7 @@ func (c *commonServiceClient) GetTest(ctx context.Context, in *TestMessage, opts
 type CommonServiceServer interface {
 	GetAccessToken(context.Context, *GetAccessTokenRequest) (*GetAccessTokenResponse, error)
 	GetHello(context.Context, *emptypb.Empty) (*HelloMessage, error)
-	GetTheSame(context.Context, *HelloMessage) (*HelloMessage, error)
+	GetTheSameHello(context.Context, *HelloMessage) (*HelloMessage, error)
 	GetTest(context.Context, *TestMessage) (*TestMessage, error)
 	mustEmbedUnimplementedCommonServiceServer()
 }
@@ -108,8 +108,8 @@ func (UnimplementedCommonServiceServer) GetAccessToken(context.Context, *GetAcce
 func (UnimplementedCommonServiceServer) GetHello(context.Context, *emptypb.Empty) (*HelloMessage, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetHello not implemented")
 }
-func (UnimplementedCommonServiceServer) GetTheSame(context.Context, *HelloMessage) (*HelloMessage, error) {
-	return nil, status.Error(codes.Unimplemented, "method GetTheSame not implemented")
+func (UnimplementedCommonServiceServer) GetTheSameHello(context.Context, *HelloMessage) (*HelloMessage, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetTheSameHello not implemented")
 }
 func (UnimplementedCommonServiceServer) GetTest(context.Context, *TestMessage) (*TestMessage, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetTest not implemented")
@@ -171,20 +171,20 @@ func _CommonService_GetHello_Handler(srv interface{}, ctx context.Context, dec f
 	return interceptor(ctx, in, info, handler)
 }
 
-func _CommonService_GetTheSame_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _CommonService_GetTheSameHello_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(HelloMessage)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(CommonServiceServer).GetTheSame(ctx, in)
+		return srv.(CommonServiceServer).GetTheSameHello(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: CommonService_GetTheSame_FullMethodName,
+		FullMethod: CommonService_GetTheSameHello_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(CommonServiceServer).GetTheSame(ctx, req.(*HelloMessage))
+		return srv.(CommonServiceServer).GetTheSameHello(ctx, req.(*HelloMessage))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -223,8 +223,8 @@ var CommonService_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _CommonService_GetHello_Handler,
 		},
 		{
-			MethodName: "GetTheSame",
-			Handler:    _CommonService_GetTheSame_Handler,
+			MethodName: "GetTheSameHello",
+			Handler:    _CommonService_GetTheSameHello_Handler,
 		},
 		{
 			MethodName: "GetTest",
