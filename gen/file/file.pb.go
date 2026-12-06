@@ -7,9 +7,9 @@
 package file
 
 import (
+	_ "google.golang.org/genproto/googleapis/api/annotations"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
-	_ "google.golang.org/protobuf/types/known/emptypb"
 	reflect "reflect"
 	sync "sync"
 	unsafe "unsafe"
@@ -234,7 +234,7 @@ var File_file_file_proto protoreflect.FileDescriptor
 
 const file_file_file_proto_rawDesc = "" +
 	"\n" +
-	"\x0ffile/file.proto\x12\x04file\x1a\x1bgoogle/protobuf/empty.proto\"^\n" +
+	"\x0ffile/file.proto\x12\x04file\x1a\x1cgoogle/api/annotations.proto\"^\n" +
 	"\x11UploadFileRequest\x12\x12\n" +
 	"\x04name\x18\x01 \x01(\tR\x04name\x12!\n" +
 	"\fcontent_type\x18\x02 \x01(\tR\vcontentType\x12\x12\n" +
@@ -246,10 +246,10 @@ const file_file_file_proto_rawDesc = "" +
 	"\x04name\x18\x01 \x01(\tR\x04name\"9\n" +
 	"\x0fGetFileResponse\x12\x12\n" +
 	"\x04name\x18\x01 \x01(\tR\x04name\x12\x12\n" +
-	"\x04data\x18\x02 \x01(\fR\x04data2\x86\x01\n" +
-	"\vFileService\x12?\n" +
+	"\x04data\x18\x02 \x01(\fR\x04data2\xa2\x01\n" +
+	"\vFileService\x12[\n" +
 	"\n" +
-	"UploadFile\x12\x17.file.UploadFileRequest\x1a\x18.file.UploadFileResponse\x126\n" +
+	"UploadFile\x12\x17.file.UploadFileRequest\x1a\x18.file.UploadFileResponse\"\x1a\x82\xd3\xe4\x93\x02\x14:\x01*\"\x0f/v1/file/upload\x126\n" +
 	"\aGetFile\x12\x14.file.GetFileRequest\x1a\x15.file.GetFileResponseB:Z8github.com/nurbeknurjanov/go-product-proto/gen/file;fileb\x06proto3"
 
 var (

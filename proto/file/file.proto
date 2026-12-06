@@ -4,10 +4,15 @@ package file;
 
 option go_package = "github.com/nurbeknurjanov/go-product-proto/gen/file;file";
 
-import "google/protobuf/empty.proto";
+import "google/api/annotations.proto";
 
 service FileService {
-  rpc UploadFile(UploadFileRequest) returns (UploadFileResponse);
+  rpc UploadFile(UploadFileRequest) returns (UploadFileResponse) {
+    option (google.api.http) = {
+      post: "/v1/file/upload",
+      body: "*"
+    };
+  };
   rpc GetFile(GetFileRequest) returns (GetFileResponse);
 }
 
