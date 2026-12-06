@@ -16,7 +16,9 @@ service CommonService {
   rpc GetHello     (google.protobuf.Empty) returns  (HelloMessage) {};
   rpc GetTheSameHello     (HelloMessage) returns  (HelloMessage) {
     option (google.api.http) = {
-      get: "/v1/same-hello/{id}"
+      //get: "/v1/same-hello/{id}"
+      post: "/v1/same-hello/{id}",
+      body: "*"
     };
   };
   rpc GetTest     (TestMessage) returns  (TestMessage) {

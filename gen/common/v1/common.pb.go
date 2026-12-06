@@ -26,11 +26,11 @@ var File_common_v1_common_proto protoreflect.FileDescriptor
 
 const file_common_v1_common_proto_rawDesc = "" +
 	"\n" +
-	"\x16common/v1/common.proto\x12\tcommon.v1\x1a\x1bgoogle/protobuf/empty.proto\x1a\x18common/v1/messages.proto\x1a\x1cgoogle/api/annotations.proto2\xdc\x02\n" +
+	"\x16common/v1/common.proto\x12\tcommon.v1\x1a\x1bgoogle/protobuf/empty.proto\x1a\x18common/v1/messages.proto\x1a\x1cgoogle/api/annotations.proto2\xdf\x02\n" +
 	"\rCommonService\x12W\n" +
 	"\x0eGetAccessToken\x12 .common.v1.GetAccessTokenRequest\x1a!.common.v1.GetAccessTokenResponse\"\x00\x12=\n" +
-	"\bGetHello\x12\x16.google.protobuf.Empty\x1a\x17.common.v1.HelloMessage\"\x00\x12`\n" +
-	"\x0fGetTheSameHello\x12\x17.common.v1.HelloMessage\x1a\x17.common.v1.HelloMessage\"\x1b\x82\xd3\xe4\x93\x02\x15\x12\x13/v1/same-hello/{id}\x12Q\n" +
+	"\bGetHello\x12\x16.google.protobuf.Empty\x1a\x17.common.v1.HelloMessage\"\x00\x12c\n" +
+	"\x0fGetTheSameHello\x12\x17.common.v1.HelloMessage\x1a\x17.common.v1.HelloMessage\"\x1e\x82\xd3\xe4\x93\x02\x18:\x01*\"\x13/v1/same-hello/{id}\x12Q\n" +
 	"\aGetTest\x12\x16.common.v1.TestMessage\x1a\x16.common.v1.TestMessage\"\x16\x82\xd3\xe4\x93\x02\x10\x12\x0e/v1/tests/{id}BCZAgithub.com/nurbeknurjanov/go-product-proto/gen/common/v1;commonv1b\x06proto3"
 
 var file_common_v1_common_proto_goTypes = []any{
