@@ -1,0 +1,31 @@
+syntax = "proto3";
+
+package file;
+
+option go_package = "github.com/nurbeknurjanov/go-product-proto/gen/file;file";
+
+import "google/protobuf/empty.proto";
+
+service FileService {
+  rpc UploadFile(UploadFileRequest) returns (UploadFileResponse);
+  rpc GetFile(GetFileRequest) returns (GetFileResponse);
+}
+
+message UploadFileRequest {
+  string name = 1;
+  string content_type = 2;
+  bytes data = 3;        // весь файл целиком
+}
+
+message UploadFileResponse {
+  string id = 1;
+  int64 size = 2;
+}
+
+message GetFileRequest {
+  string name = 1;
+}
+message GetFileResponse {
+  string name = 1;
+  bytes data = 2;
+}
